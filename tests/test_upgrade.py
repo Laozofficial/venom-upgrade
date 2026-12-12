@@ -43,15 +43,15 @@ def test_venom_packages_are_raised_to_the_newest_release_and_everything_else_is_
         'name = "venom-orm"\n'
         'keywords = ["venom"]\n'
         'dependencies = [\n'
-        '    "venom-framework>=0.0.19,<0.1",   # the framework\n'
-        "    'venom-orm[mysql]>=0.0.9,<0.1',\n"
+        '    "venom-framework>=0.0.20,<0.1",   # the framework\n'
+        "    'venom-orm[mysql]>=0.0.10,<0.1',\n"
         '    "venom-fang>=0.0.6,<0.1",\n'
-        '    "venom-orm>=0.0.9,<0.1",\n'
+        '    "venom-orm>=0.0.10,<0.1",\n'
         '    "venom-ai[anthropic]>=0.0.4,<0.1; python_version >= \'3.12\'",\n'
         '    "requests>=2",\n'
         ']\n'
     )
-    assert report.fromVersion == "0.0.4" and report.toVersion == "0.0.19"
+    assert report.fromVersion == "0.0.4" and report.toVersion == "0.0.20"
 
 
 def test_requirements_files_are_updated_and_an_install_from_an_address_is_left_with_a_note(app):
@@ -59,7 +59,7 @@ def test_requirements_files_are_updated_and_an_install_from_an_address_is_left_w
     write(app, "pyproject.toml", '[project]\nname = "shop"\ndependencies = ["venom-orm @ git+https://github.com/Laozofficial/venom-orm.git@0.x"]\n')
     report = upgrade(app)
 
-    assert read(app, "requirements.txt") == "# pinned by hand\nvenom-framework>=0.0.19,<0.1  # web\n-r other.txt\nflask\n"
+    assert read(app, "requirements.txt") == "# pinned by hand\nvenom-framework>=0.0.20,<0.1  # web\n-r other.txt\nflask\n"
     assert "git+https://github.com/Laozofficial/venom-orm.git@0.x" in read(app, "pyproject.toml")
     assert any("installs venom-orm from an address" in note.message for note in report.notes)
 
@@ -285,15 +285,15 @@ def test_the_report_reads_as_a_pull_request(app):
     report = upgrade(app)
     words = report.toMarkdown()
 
-    assert report.title() == "Upgrade to Venom 0.0.19"
-    assert "upgrades **Shop** from 0.0.1 to **Venom 0.0.19**" in words
+    assert report.title() == "Upgrade to Venom 0.0.20"
+    assert "upgrades **Shop** from 0.0.1 to **Venom 0.0.20**" in words
     assert "## Review by hand" in words and "- [ ] `.gitignore`:" in words
     assert "### Templates are named .fang.html (Venom 0.0.3) **breaking change**" in words
     assert "`resources/views/about.fang.php` to `resources/views/about.fang.html`" in words
     assert "- Every Python file still compiles: passed" in words and "## Before you merge" in words
     assert "—" not in words
     data = report.toDict()
-    assert data["to"] == "0.0.19" and data["passed"] and "pyproject.toml" in data["files"]
+    assert data["to"] == "0.0.20" and data["passed"] and "pyproject.toml" in data["files"]
     assert "+" in report.changes[0].diff() and "-" in report.changes[0].diff()
 
 
