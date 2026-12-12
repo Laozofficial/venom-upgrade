@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "venom-upgrade"
+version = "0.0.1"
+description = "Upgrade a Venom application to a newer release: packages, code, templates and framework files, as one reviewable change."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [{ name = "Venom Contributors" }]
+keywords = ["venom", "upgrade", "migration", "codemod", "laravel", "shift"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Code Generators",
+  "Topic :: Software Development :: Libraries",
+]
+# The upgrade itself needs nothing but Python, so it runs on an application whose own packages are broken or missing.
+dependencies = []
+
+[project.optional-dependencies]
+# Opening pull requests as a GitHub App: signing the app's token
+github = ["cryptography>=42"]
+dev = ["pytest>=8", "ruff>=0.6", "cryptography>=42"]
+
+[project.urls]
+Homepage = "https://github.com/Laozofficial/venom-upgrade"
+Documentation = "https://venom.twelveai.app/docs/0.x/upgrade"
+Framework = "https://github.com/Laozofficial/venom"
+
+[project.scripts]
+venom-upgrade = "venom_upgrade.cli:main"
+
+# `venom upgrade` inside an application, when the framework is installed
+[project.entry-points."venom.commands"]
+upgrade = "venom_upgrade.commands:UpgradeCommand"
+
+[tool.hatch.build.targets.wheel]
+packages = ["venom_upgrade"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
