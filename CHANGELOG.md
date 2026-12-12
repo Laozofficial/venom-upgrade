@@ -6,6 +6,10 @@ All notable changes to venom-upgrade are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Knows Venom 0.0.20, venom-orm 0.0.10 and venom-console 0.0.7, and the `venom new` skeleton of console 0.0.7, which adds SQL Server.
+
 ## [0.0.1] - 2026-12-12
 
 ### Added

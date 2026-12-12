@@ -14,10 +14,10 @@ from typing import Callable
 
 # The packages a Venom app may depend on, with the newest release this copy knows of
 KNOWN_RELEASES = {
-    "venom-framework": "0.0.19",
-    "venom-orm": "0.0.9",
+    "venom-framework": "0.0.20",
+    "venom-orm": "0.0.10",
     "venom-fang": "0.0.6",
-    "venom-console": "0.0.6",
+    "venom-console": "0.0.7",
     "venom-auth": "0.0.5",
     "venom-validator": "0.0.3",
     "venom-ai": "0.0.4",

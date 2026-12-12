@@ -6,7 +6,7 @@ import pytest
 from venom_upgrade.rules.skeleton import skeletons
 
 # What PyPI is said to hold in these tests: no test talks to the network
-RELEASES = {"venom-framework": "0.0.19", "venom-orm": "0.0.9", "venom-fang": "0.0.6", "venom-console": "0.0.6",
+RELEASES = {"venom-framework": "0.0.20", "venom-orm": "0.0.10", "venom-fang": "0.0.6", "venom-console": "0.0.7",
             "venom-auth": "0.0.5", "venom-validator": "0.0.3", "venom-ai": "0.0.4"}
 
 
