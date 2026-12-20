@@ -43,15 +43,15 @@ def test_venom_packages_are_raised_to_the_newest_release_and_everything_else_is_
         'name = "venom-orm"\n'
         'keywords = ["venom"]\n'
         'dependencies = [\n'
-        '    "venom-framework>=0.0.21,<0.1",   # the framework\n'
-        "    'venom-orm[mysql]>=0.0.11,<0.1',\n"
+        '    "venom-framework>=0.0.23,<0.1",   # the framework\n'
+        "    'venom-orm[mysql]>=0.0.12,<0.1',\n"
         '    "venom-fang>=0.0.6,<0.1",\n'
-        '    "venom-orm>=0.0.11,<0.1",\n'
+        '    "venom-orm>=0.0.12,<0.1",\n'
         '    "venom-ai[anthropic]>=0.0.5,<0.1; python_version >= \'3.12\'",\n'
         '    "requests>=2",\n'
         ']\n'
     )
-    assert report.fromVersion == "0.0.4" and report.toVersion == "0.0.21"
+    assert report.fromVersion == "0.0.4" and report.toVersion == "0.0.23"
 
 
 def test_requirements_files_are_updated_and_an_install_from_an_address_is_left_with_a_note(app):
@@ -59,7 +59,7 @@ def test_requirements_files_are_updated_and_an_install_from_an_address_is_left_w
     write(app, "pyproject.toml", '[project]\nname = "shop"\ndependencies = ["venom-orm @ git+https://github.com/Laozofficial/venom-orm.git@0.x"]\n')
     report = upgrade(app)
 
-    assert read(app, "requirements.txt") == "# pinned by hand\nvenom-framework>=0.0.21,<0.1  # web\n-r other.txt\nflask\n"
+    assert read(app, "requirements.txt") == "# pinned by hand\nvenom-framework>=0.0.23,<0.1  # web\n-r other.txt\nflask\n"
     assert "git+https://github.com/Laozofficial/venom-orm.git@0.x" in read(app, "pyproject.toml")
     assert any("installs venom-orm from an address" in note.message for note in report.notes)
 
@@ -113,6 +113,106 @@ def test_routes_that_only_show_a_view_become_route_view(app):
     write(app, "routes/web.py", "from venom import Route, view\n\nRoute.get('/', lambda: view('welcome'))\n")
     upgrade(app)
     assert read(app, "routes/web.py") == "from venom import Route\n\nRoute.view('/', 'welcome')\n"
+
+
+def test_async_calls_lose_their_async_names_and_keep_their_await(app):
+    write(app, "app/Http/Controllers/PostController.py", (
+        "import asyncio\n"
+        "from venom import Cache, Controller, dispatchAsync, public\n"
+        "from app.Models.Post import Post\n"
+        "\n"
+        "\n"
+        "class PostController(Controller):\n"
+        "    @public\n"
+        "    async def index(this, request):\n"
+        "        data = await request.validateAsync({'title': 'required'})\n"
+        "        posts = await Post.where('published', True).paginateAsync(15)  # newest first\n"
+        "        await Cache.putAsync('seen', True, 60)\n"
+        "        await dispatchAsync(Notify(posts))\n"
+        "        return await asyncio.gather(Post.countAsync(), Cache.getAsync('seen'))\n"
+    ))
+    write(app, "app/Console/Commands/CountPosts.py", (
+        "import asyncio\n"
+        "from venom.support.asynchronous import runAsync\n"
+        "\n"
+        "total = runAsync(Post.query().countAsync())\n"
+        "again = asyncio.run(Post.query().countAsync())\n"
+    ))
+    report = upgrade(app)
+
+    assert read(app, "app/Http/Controllers/PostController.py") == (
+        "import asyncio\n"
+        "from venom import Cache, Controller, dispatch, public\n"
+        "from app.Models.Post import Post\n"
+        "\n"
+        "\n"
+        "class PostController(Controller):\n"
+        "    @public\n"
+        "    async def index(this, request):\n"
+        "        data = await request.validate({'title': 'required'})\n"
+        "        posts = await Post.where('published', True).paginate(15)  # newest first\n"
+        "        await Cache.put('seen', True, 60)\n"
+        "        await dispatch(Notify(posts))\n"
+        "        return await asyncio.gather(Post.count(), Cache.get('seen'))\n"
+    )
+    assert read(app, "app/Console/Commands/CountPosts.py") == (
+        "import asyncio\n"
+        "from venom.support.asynchronous import runAsync\n"
+        "\n"
+        "total = runAsync(lambda: Post.query().count())\n"
+        "again = runAsync(lambda: Post.query().count())\n"
+    )
+    notes = [note.message for result in report.results for note in result.notes if result.id == "code.async-names"]
+    assert any("venom check:async" in note for note in notes)
+
+
+def test_async_names_the_app_defines_itself_are_left_with_a_note(app):
+    write(app, "app/Cache/RedisClusterStore.py", (
+        "from venom import dispatch, dispatchAsync, runAsync\n"
+        "\n"
+        "\n"
+        "class RedisClusterStore:\n"
+        "    async def getAsync(this, key):\n"
+        "        return await this.client.get(key)\n"
+        "\n"
+        "    async def warm(this):\n"
+        "        await this.getAsync('a')\n"
+        "        await this.client.putAsync('b', 1)\n"
+        "        await dispatchAsync(Warmed())\n"
+        "        dispatch(Other())\n"
+        "\n"
+        "    def middleware(this):\n"
+        "        return this.handleAsync, runAsync\n"
+    ))
+    report = upgrade(app)
+
+    assert read(app, "app/Cache/RedisClusterStore.py") == (
+        "from venom import dispatch, runAsync\n"
+        "\n"
+        "\n"
+        "class RedisClusterStore:\n"
+        "    async def getAsync(this, key):\n"
+        "        return await this.client.get(key)\n"
+        "\n"
+        "    async def warm(this):\n"
+        "        await this.getAsync('a')\n"
+        "        await this.client.put('b', 1)\n"
+        "        await dispatch(Warmed())\n"
+        "        dispatch(Other())\n"
+        "\n"
+        "    def middleware(this):\n"
+        "        return this.handleAsync, runAsync\n"
+    )
+    notes = [note for result in report.results for note in result.notes if result.id == "code.async-names"]
+    assert any(note.path == "app/Cache/RedisClusterStore.py" and note.line == 5 and "_getAsync" in note.message
+               for note in notes)
+
+
+def test_an_app_already_on_venom_0_0_23_keeps_names_that_merely_end_in_async(app):
+    write(app, "pyproject.toml", '[project]\nname = "shop"\ndependencies = ["venom-framework>=0.0.23,<0.1", "venom-orm>=0.0.12,<0.1"]\n')
+    write(app, "app/helpers.py", "value = thing.getAsync()\n")
+    upgrade(app)
+    assert read(app, "app/helpers.py") == "value = thing.getAsync()\n"
 
 
 # Framework files ------------------------------------------------------------------------------------
@@ -285,15 +385,15 @@ def test_the_report_reads_as_a_pull_request(app):
     report = upgrade(app)
     words = report.toMarkdown()
 
-    assert report.title() == "Upgrade to Venom 0.0.21"
-    assert "upgrades **Shop** from 0.0.1 to **Venom 0.0.21**" in words
+    assert report.title() == "Upgrade to Venom 0.0.23"
+    assert "upgrades **Shop** from 0.0.1 to **Venom 0.0.23**" in words
     assert "## Review by hand" in words and "- [ ] `.gitignore`:" in words
     assert "### Templates are named .fang.html (Venom 0.0.3) **breaking change**" in words
     assert "`resources/views/about.fang.php` to `resources/views/about.fang.html`" in words
     assert "- Every Python file still compiles: passed" in words and "## Before you merge" in words
     assert "—" not in words
     data = report.toDict()
-    assert data["to"] == "0.0.21" and data["passed"] and "pyproject.toml" in data["files"]
+    assert data["to"] == "0.0.23" and data["passed"] and "pyproject.toml" in data["files"]
     assert "+" in report.changes[0].diff() and "-" in report.changes[0].diff()
 
 
