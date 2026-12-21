@@ -6,6 +6,10 @@ All notable changes to venom-upgrade are written here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Knows Venom 0.0.24.
+
 ## [0.0.1] - 2026-12-21
 
 The first release on PyPI.
