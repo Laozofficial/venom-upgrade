@@ -6,12 +6,9 @@ All notable changes to venom-upgrade are written here. The format follows
 
 ## [Unreleased]
 
-### Changed
+## [0.0.1] - 2026-12-21
 
-- Knows Venom 0.0.21, venom-orm 0.0.11 and venom-ai 0.0.5.
-- Knows Venom 0.0.20, venom-orm 0.0.10 and venom-console 0.0.7, and the `venom new` skeleton of console 0.0.7, which adds SQL Server.
-
-## [0.0.1] - 2026-12-12
+The first release on PyPI.
 
 ### Added
 
@@ -22,4 +19,6 @@ All notable changes to venom-upgrade are written here. The format follows
 - Standards: routes that only show a view are written with `Route.view()`.
 - Checks after every run: every Python file still compiles, `pyproject.toml` is valid, no merge conflict is left in a file.
 - `venom_upgrade.github`: `openPullRequest()` clones a GitHub repository, upgrades it, pushes the branch `venom-upgrade/<release>` and opens or updates the pull request, with the report as its description. `GitHubApp` signs in as a GitHub App and gets installation tokens. `venom-upgrade --repository=owner/name` does the same from the command line with `GITHUB_TOKEN`.
+- Venom 0.0.23 async: code written for 0.0.21 and 0.0.22 is moved to one name per method (`await User.findAsync(1)` becomes `await User.find(1)`, `dispatchAsync` becomes `dispatch`, `runAsync(Order.countAsync())` becomes `runAsync(lambda: Order.count())`). An `...Async` method the application defines itself is reported, not renamed.
+- Knows every release up to Venom 0.0.23, venom-orm 0.0.12, venom-fang 0.0.6, venom-console 0.0.7 (and its `venom new` skeleton), venom-auth 0.0.5, venom-validator 0.0.3 and venom-ai 0.0.5.
 - `Rule`, `rule` and `PythonSource` for writing a rule for a breaking change.
