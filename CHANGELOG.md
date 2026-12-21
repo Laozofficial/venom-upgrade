@@ -6,6 +6,12 @@ All notable changes to venom-upgrade are written here. The format follows
 
 ## [Unreleased]
 
+## [0.0.3] - 2026-12-21
+
+### Changed
+
+- Knows Venom 0.0.25.
+
 ## [0.0.2] - 2026-12-21
 
 ### Changed

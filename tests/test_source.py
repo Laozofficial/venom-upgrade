@@ -107,7 +107,7 @@ def test_versions_compare_and_know_their_release_line():
 
 
 def test_the_newest_releases_come_from_pypi_and_fall_back_to_the_known_ones():
-    assert str(latestReleases(fetch=fakePyPI)["venom-framework"]) == "0.0.24"
+    assert str(latestReleases(fetch=fakePyPI)["venom-framework"]) == "0.0.25"
 
     def newer(url):
         return '{"info": {"version": "0.0.42"}}'
