@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "venom-upgrade"
-version = "0.0.3"
+version = "0.0.4"
 description = "Upgrade a Venom application to a newer release: packages, code, templates and framework files, as one reviewable change."
 readme = "README.md"
 license = { file = "LICENSE" }
