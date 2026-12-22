@@ -6,6 +6,16 @@ All notable changes to venom-upgrade are written here. The format follows
 
 ## [Unreleased]
 
+## [0.0.4] - 2026-12-22
+
+### Changed
+
+- Knows Venom 0.0.26, the security release: venom-framework 0.0.26, venom-orm 0.0.13, venom-auth 0.0.6,
+  venom-validator 0.0.4 and venom-console 0.0.8.
+- Records the venom-console 0.0.8 skeleton, so an upgrade brings `'secure': env('SESSION_SECURE_COOKIE')`
+  to `config/session.py` (Secure session cookies on HTTPS) and `'trusted_proxies'` to `config/app.py`,
+  merged into files you edited.
+
 ## [0.0.3] - 2026-12-21
 
 ### Changed

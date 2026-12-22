@@ -17,7 +17,7 @@ from venom_upgrade.source import PythonSource
 from venom_upgrade.upgrader import NotAVenomApp, Upgrader
 from venom_upgrade.versions import Version, latestReleases
 
-__version__ = "0.0.3"
+__version__ = "0.0.4"
 
 __all__ = ["Change", "Check", "NotAVenomApp", "Note", "Project", "PythonSource", "Report", "Requirement", "Rule", "Upgrade",
            "Upgrader", "Version", "allRules", "latestReleases", "rule"]
