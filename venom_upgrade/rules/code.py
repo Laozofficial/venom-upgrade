@@ -189,3 +189,317 @@ class OneNamePerCall(Rule):
         if needsRunAsync:
             source.addImport(RUN_ASYNC_MODULE, "runAsync")
         return renamed
+
+
+GUIDE = "https://venom.twelveai.app/docs/1.x/upgrade"
+MODEL_MODULES = ("venomorm", "venomorm.model", "venom")
+
+
+class _ModelClass:
+    """A class statement of the application, and what it says about mass assignment."""
+
+    def __init__(this, path: str, node: ast.ClassDef, imported: dict[str, str]) -> None:
+        this.path = path
+        this.node = node
+        this.values: dict[str, ast.expr] = {}
+        for statement in node.body:
+            if isinstance(statement, ast.Assign):
+                for target in statement.targets:
+                    if isinstance(target, ast.Name):
+                        this.values[target.id] = statement.value
+            elif isinstance(statement, ast.AnnAssign) and isinstance(statement.target, ast.Name) and statement.value:
+                this.values[statement.target.id] = statement.value
+        this.bases: list[str] = []
+        this.isDirectModel = False
+        for base in node.bases:
+            if isinstance(base, ast.Name):
+                this.bases.append(base.id)
+                this.isDirectModel = this.isDirectModel or imported.get(base.id) == "Model"
+            elif isinstance(base, ast.Attribute):
+                this.bases.append(base.attr)
+                this.isDirectModel = this.isDirectModel or (
+                    base.attr == "Model" and isinstance(base.value, ast.Name) and base.value.id == "venomorm")
+
+    @property
+    def declares(this) -> bool:
+        return "fillable" in this.values or "guarded" in this.values
+
+    def text(this, name: str) -> str | None:
+        value = this.values.get(name)
+        return value.value if isinstance(value, ast.Constant) and isinstance(value.value, str) else None
+
+
+@rule
+class GuardedModels(Rule):
+    id = "code.guarded-models"
+    title = "Models say which attributes may be mass assigned"
+    kind = "code"
+    package = "venom-orm"
+    since = "1.0.0"
+    breaking = True
+    explanation = ("From venom-orm 1.0 a model that sets neither `fillable` nor `guarded` refuses `create()`, `update()` and "
+                   "`fill()`, as in Laravel. Those models get the `guarded` list that keeps what they accepted before: every "
+                   "column except the key and the timestamps.")
+    docs = GUIDE + "#changes-that-affect-most-applications"
+
+    def apply(this, upgrade: Upgrade) -> None:
+        sources: dict = {}
+        models: list[_ModelClass] = []
+        for path in upgrade.project.pythonFiles():
+            if "class " not in upgrade.project.read(path):
+                continue
+            source = upgrade.python(path)
+            if not source.valid:
+                continue
+            imported = {used: name for module in MODEL_MODULES for used, name in source.importedNames(module).items()}
+            sources[path] = source
+            models += [_ModelClass(path, node, imported) for node in source.walk(ast.ClassDef)]
+        byName: dict[str, list[_ModelClass]] = {}
+        for model in models:
+            byName.setdefault(model.node.name, []).append(model)
+
+        needsLine = [model for model in models if this._isModel(model, byName) and not this._declared(model, byName)]
+        for path in dict.fromkeys(model.path for model in needsLine):
+            source = sources[path]
+            here = [model for model in needsLine if model.path == path]
+            edits = []
+            for model in here:
+                edit = this._edit(source, model, this._guarded(model, byName))
+                if edit is None:
+                    upgrade.note(f"`{model.node.name}` declares neither `fillable` nor `guarded`, so it now refuses "
+                                 "mass assignment. Add one of them.", path, model.node.lineno)
+                else:
+                    edits.append(edit)
+            if source.apply(edits):
+                names = ", ".join(model.node.name for model in here)
+                upgrade.save(source, f"guarded added to {names}")
+        if needsLine:
+            upgrade.note("The `guarded` lines keep what each model accepted before, which is every column but the key and the "
+                         "timestamps. Where a request reaches `create()` or `update()`, replace them with "
+                         "`fillable = [...]` and list only what a visitor may set.")
+
+    def _isModel(this, model: _ModelClass, byName: dict, seen: frozenset = frozenset()) -> bool:
+        if model.isDirectModel:
+            return True
+        return any(this._isModel(parent, byName, seen | {model.node.name})
+                   for name in model.bases if name not in seen and name != model.node.name for parent in byName.get(name, []))
+
+    def _declared(this, model: _ModelClass, byName: dict, seen: frozenset = frozenset()) -> bool:
+        if model.declares:
+            return True
+        return any(this._declared(parent, byName, seen | {model.node.name})
+                   for name in model.bases if name not in seen and name != model.node.name for parent in byName.get(name, []))
+
+    def _guarded(this, model: _ModelClass, byName: dict) -> str:
+        columns = [this._inherited(model, name, byName) or usual for name, usual in
+                   (("primaryKey", "id"), ("CREATED_AT", "created_at"), ("UPDATED_AT", "updated_at"), ("DELETED_AT", "deleted_at"))]
+        return "guarded = [" + ", ".join(repr(column) for column in columns) + "]"
+
+    def _inherited(this, model: _ModelClass, name: str, byName: dict, seen: frozenset = frozenset()) -> str | None:
+        if model.text(name):
+            return model.text(name)
+        for base in model.bases:
+            if base in seen or base == model.node.name:
+                continue
+            for parent in byName.get(base, []):
+                found = this._inherited(parent, name, byName, seen | {model.node.name})
+                if found:
+                    return found
+        return None
+
+    @staticmethod
+    def _edit(source, model: _ModelClass, line: str) -> tuple[int, int, str] | None:
+        """Where the line goes: in place of a lone `pass` or `...`, else in front of the first statement that is no docstring."""
+        body = model.node.body
+        first = body[0]
+        oneLine = first.lineno == model.node.lineno
+        isDocstring = isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str)
+        rest = body[1:] if isDocstring else body
+
+        def isEmpty(statement) -> bool:
+            return isinstance(statement, ast.Pass) or (
+                isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Constant) and statement.value.value is Ellipsis)
+
+        if len(body) == 1 and isEmpty(first):
+            start, end = source.span(first)
+            indent = " " * (model.node.col_offset + 4)
+            if oneLine:
+                while source.text[start - 1] in " \t":
+                    start -= 1
+                return (start, end, "\n" + indent + line)
+            return (start, end, line)
+        if oneLine:
+            return None
+        if not rest:
+            end = source.span(first)[1]
+            return (end, end, "\n\n" + " " * first.col_offset + line)
+        following = rest[0]
+        lineNumber = min([following.lineno, *(decorator.lineno for decorator in getattr(following, "decorator_list", []))])
+        start = source.offset(lineNumber, following.col_offset)
+        indent = " " * following.col_offset
+        isAssignment = isinstance(following, (ast.Assign, ast.AnnAssign))
+        return (start, start, line + ("\n" if isAssignment else "\n\n") + indent)
+
+
+@rule
+class AbsoluteUrls(Rule):
+    id = "code.absolute-urls"
+    title = "route(), request.url() and request.fullUrl() return absolute URLs"
+    kind = "code"
+    since = "1.0.0"
+    breaking = True
+    explanation = ("From Venom 1.0 these return `https://example.com/posts`, as in Laravel, where they returned `/posts`. Code that "
+                   "put a host in front of them, or compared them to a path, asks for the path now.")
+    docs = GUIDE + "#changes-that-affect-most-applications"
+
+    def apply(this, upgrade: Upgrade) -> None:
+        for path in upgrade.project.pythonFiles():
+            text = upgrade.project.read(path)
+            if "route(" not in text and "url()" not in text and "fullUrl()" not in text:
+                continue
+            source = upgrade.python(path)
+            if not source.valid:
+                continue
+            edits: list[tuple[int, int, str]] = []
+            reasons: set[str] = set()
+            for node in source.walk(ast.BinOp, ast.JoinedStr, ast.Compare):
+                if isinstance(node, ast.BinOp):
+                    this._joined(source, node, edits, reasons)
+                elif isinstance(node, ast.JoinedStr):
+                    for part in node.values[1:]:
+                        if isinstance(part, ast.FormattedValue):
+                            this._routeAsPath(source, part.value, edits, reasons)
+                else:
+                    this._compared(source, node, edits, reasons)
+            if source.apply(edits):
+                upgrade.save(source, "; ".join(sorted(reasons)))
+
+    def _joined(this, source, node: ast.BinOp, edits: list, reasons: set) -> None:
+        if not isinstance(node.op, ast.Add):
+            return
+        left, right = node.left, node.right
+        if this._isRequestCall(right, "url", "fullUrl") and this._isRequestCall(left, "root", "schemeAndHttpHost"):
+            edits.append((*source.span(node), source.textOf(right)))
+            reasons.add("request.fullUrl() has the scheme and host")
+        else:
+            this._routeAsPath(source, right, edits, reasons)
+
+    def _compared(this, source, node: ast.Compare, edits: list, reasons: set) -> None:
+        sides = [node.left, *node.comparators]
+        comparesPath = any(isinstance(side, ast.Constant) and isinstance(side.value, str) and side.value.startswith("/") for side in sides)
+        for side in sides:
+            if comparesPath and this._isRequestCall(side, "url") and source.textOf(side.func.value) == "request":
+                edits.append((*source.span(side), "request.path"))
+                reasons.add("request.url() compared to a path is request.path")
+            this._routeAsPath(source, side, edits, reasons)
+
+    @staticmethod
+    def _isRequestCall(node: ast.AST, *methods: str) -> bool:
+        return isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in methods \
+            and not node.args and not node.keywords
+
+    @staticmethod
+    def _routeAsPath(source, node: ast.AST, edits: list, reasons: set) -> None:
+        if not (isinstance(node, ast.Call) and source.calledName(node) == "route" and node.args and len(node.args) <= 2):
+            return
+        if any(keyword.arg in ("absolute", None) for keyword in node.keywords):
+            return
+        last = max(source.span(argument)[1] for argument in [*node.args, *(keyword.value for keyword in node.keywords)])
+        edits.append((last, last, ", absolute=False"))
+        reasons.add("route() used as a path asks for it with absolute=False")
+
+
+@rule
+class CacheLifetimes(Rule):
+    id = "code.cache-lifetimes"
+    title = "Cache.put() without a time keeps the item forever"
+    kind = "code"
+    since = "1.0.0"
+    breaking = True
+    explanation = ("Venom 0.x kept an item stored without a time for one hour. Venom 1.0 keeps it until it is removed, as Laravel "
+                   "does. Calls that gave no time get the hour they had.")
+    docs = GUIDE + "#changes-that-affect-most-applications"
+
+    # The arguments each call takes in front of the time
+    BEFORE_TIME = {"put": 2, "add": 2, "putMany": 1}
+
+    def apply(this, upgrade: Upgrade) -> None:
+        for path in upgrade.project.pythonFiles():
+            text = upgrade.project.read(path)
+            if "Cache" not in text and "cache(" not in text:
+                continue
+            source = upgrade.python(path)
+            if not source.valid:
+                continue
+            edits = []
+            for call in source.walk(ast.Call):
+                if not isinstance(call.func, ast.Attribute) or call.func.attr not in this.BEFORE_TIME or call.keywords:
+                    continue
+                if not this._isCache(call.func.value) or any(isinstance(argument, ast.Starred) for argument in call.args):
+                    continue
+                takesDict = bool(call.args) and isinstance(call.args[0], ast.Dict)
+                if len(call.args) == (1 if takesDict else this.BEFORE_TIME[call.func.attr]):
+                    end = source.span(call.args[-1])[1]
+                    edits.append((end, end, ", 3600"))
+            count = source.apply(edits)
+            if count:
+                upgrade.save(source, f"{count} item{'s' if count != 1 else ''} kept for an hour, as before")
+
+    @staticmethod
+    def _isCache(node: ast.AST) -> bool:
+        """`Cache`, `cache()`, and either followed by calls that choose a store or tags."""
+        while isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in ("store", "driver", "tags"):
+            node = node.func.value
+        if isinstance(node, ast.Call):
+            return isinstance(node.func, ast.Name) and node.func.id == "cache" and not node.args
+        return isinstance(node, ast.Name) and node.id == "Cache"
+
+
+@rule
+class ReviewForOne(Rule):
+    id = "code.review-1-0"
+    title = "Changes in 1.0 that only you can judge"
+    kind = "code"
+    since = "1.0.0"
+    breaking = True
+    explanation = "These calls mean something else in Venom 1.0. Whether that matters here depends on your application."
+    docs = GUIDE + "#upgrading-to-1-0"
+
+    TIMED = {"put", "add", "putMany", "remember", "delay", "later", "release", "createToken", "temporarySignedRoute",
+             "temporaryUrl", "until"}
+
+    def apply(this, upgrade: Upgrade) -> None:
+        nestedRules: list[tuple[str, int]] = []
+        hasJobs = False
+        for path in upgrade.project.pythonFiles():
+            source = upgrade.python(path)
+            if not source.valid:
+                continue
+            for node in source.walk(ast.Call, ast.Dict, ast.ClassDef):
+                if isinstance(node, ast.ClassDef):
+                    hasJobs = hasJobs or any(isinstance(base, ast.Name) and base.id == "Job" for base in node.bases)
+                elif isinstance(node, ast.Dict):
+                    keys = {key.value for key in node.keys if isinstance(key, ast.Constant) and isinstance(key.value, str)}
+                    if any("." in key and key.split(".", 1)[0] in keys for key in keys):
+                        nestedRules.append((path, node.lineno))
+                elif isinstance(node.func, ast.Attribute) and node.func.attr in this.TIMED:
+                    arguments = [*node.args, *(keyword.value for keyword in node.keywords)]
+                    if any(this._isLocalNow(source, found) for argument in arguments for found in ast.walk(argument)):
+                        upgrade.note("`datetime.now()` is the server's time, and a date without a timezone is read in the app's "
+                                     "timezone now. Use `now()` from venom.", path, node.lineno)
+                elif source.calledName(node) == "Http.attach" and len(node.args) > 1 \
+                        and isinstance(node.args[1], ast.Constant) and isinstance(node.args[1].value, str) \
+                        and "." in node.args[1].value and " " not in node.args[1].value:
+                    upgrade.note("`Http.attach` sends this text as the file's contents. To send the file at this path, pass "
+                                 "`Path(...)` from pathlib.", path, node.lineno)
+        for path, line in nestedRules:
+            upgrade.note("If these are validation rules: `validated()` leaves out nested keys no rule names now. Make sure every "
+                         "key you use has a rule.", path, line)
+        if hasJobs:
+            upgrade.note("Jobs are signed now. Let the workers finish what is queued before you deploy, or set "
+                         "`APP_ACCEPT_UNSIGNED=true` in `.env` until the old jobs have run.")
+
+    @staticmethod
+    def _isLocalNow(source, node: ast.AST) -> bool:
+        return isinstance(node, ast.Call) and not node.args and not node.keywords \
+            and source.calledName(node) in ("datetime.now", "datetime.datetime.now", "dt.datetime.now")

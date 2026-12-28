@@ -45,9 +45,9 @@ def test_venom_packages_are_raised_to_the_newest_release_and_everything_else_is_
         'dependencies = [\n'
         '    "venom-framework>=1.0.0,<2",   # the framework\n'
         "    'venom-orm[mysql]>=1.0.0,<2',\n"
-        '    "venom-fang>=0.0.6,<0.1",\n'
+        '    "venom-fang>=1.0.0,<2",\n'
         '    "venom-orm>=1.0.0,<2",\n'
-        '    "venom-ai[anthropic]>=0.0.5,<0.1; python_version >= \'3.12\'",\n'
+        '    "venom-ai[anthropic]>=0.0.6,<0.1; python_version >= \'3.12\'",\n'
         '    "requests>=2",\n'
         ']\n'
     )

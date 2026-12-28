@@ -11,6 +11,16 @@ All notable changes to venom-upgrade are written here. The format follows
 The first stable release. Everything documented keeps working in every 1.x release; the
 [API stability page](https://venom.twelveai.app/docs/1.x/stability) says exactly what that covers.
 
+### Added
+
+- Rules for Venom 1.0: models without `fillable` or `guarded` get the `guarded` list that keeps what they accepted,
+  `route()` and `request.url()` ask for a path where the code used one, and cache items stored without a time keep their
+  hour. What only a person can judge is listed for review.
+
+### Changed
+
+- Knows Venom 1.0.0 and records its skeleton.
+
 ## [0.0.4] - 2026-12-22
 
 ### Changed
