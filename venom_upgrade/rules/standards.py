@@ -18,7 +18,7 @@ class RouteView(Rule):
     explanation = ("A route written as `Route.get('/about', lambda: view('about'))` does nothing but show a view. "
                    "`Route.view('/about', 'about')` says the same in one call, as Laravel's `Route::view` does, and it is what "
                    "Venom's generators write.")
-    docs = "https://venom.twelveai.app/docs/0.x/routing#view-routes"
+    docs = "https://venom.twelveai.app/docs/1.x/routing#view-routes"
 
     def apply(this, upgrade: Upgrade) -> None:
         for path in upgrade.project.pythonFiles():

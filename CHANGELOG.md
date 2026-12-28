@@ -2,9 +2,14 @@
 
 All notable changes to venom-upgrade are written here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versions follow the scheme in the
-[release notes](https://venom.twelveai.app/docs/0.x/releases#versioning-scheme).
+[release notes](https://venom.twelveai.app/docs/1.x/releases#versioning-scheme).
 
 ## [Unreleased]
+
+## [1.0.0] - 2026-12-28
+
+The first stable release. Everything documented keeps working in every 1.x release; the
+[API stability page](https://venom.twelveai.app/docs/1.x/stability) says exactly what that covers.
 
 ## [0.0.4] - 2026-12-22
 

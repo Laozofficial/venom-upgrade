@@ -2,52 +2,57 @@
  "app_name": "VenomUpgradeApp",
  "contents": {
   "020247fbd7f1fe4d": "\"\"\"Model factories: fake records for seeders and tests. User.factory() finds UserFactory here.\n\nCreate one with `venom make:factory PostFactory`.\n\"\"\"\n",
-  "0317910c2268fecf": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:RM6WhFRZleXMdjy+mWfHeoK3CQTI8AY/WTbdbEWuLxQ=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "03912484fe12b885": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.1,<0.1\", \"venom-orm[pgsql]>=0.0.1,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n",
+  "03fa49b2c1b279ba": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:NFuf1pAfl7IBImieMLp9N/BMOrDL/Kt3dAyVqfOsgqQ=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlsrv\nDB_HOST=127.0.0.1\nDB_PORT=1433\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=sa\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "04f70e74e0bb4493": "\"\"\"Your application's code. Every folder below is a Python package, so `from app.Models import User` works.\"\"\"\n",
-  "085be794cde308d5": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:nVbmw1DVCYsfpyVUatng6DW3J+tVHAmUIXKy/OS84uE=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "08cc2f949b4885e5": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:Njol0OGIzNoY5vhEjTrL66y78yTh4TvzNrXsafUN+l4=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "0be78bec848ec380": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=1.0,<2\", \"venom-orm[mariadb]>=1.0,<2\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/1.x/structure#moving-folders\n",
   "0eb25db533809136": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.14,<0.1\", \"venom-orm[mysql]>=0.0.7,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/0.x/structure#moving-folders\n",
-  "0fa30010ae03185a": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:cHZLxFXPP9RY/nQzL6m3gy5LUgzsZGol3m7lT3tmyLQ=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "0fd59243a15704e2": "from venom import Authenticatable, HasApiTokens, MustVerifyEmail\nfrom venomorm import HasFactory, Model\n\n\nclass User(HasFactory, Model, Authenticatable, HasApiTokens, MustVerifyEmail):\n    fillable = ['name', 'email', 'password']\n    hidden = ['password', 'remember_token']\n    casts = {'email_verified_at': 'datetime'}\n\n    # Relationships are methods, as in Laravel:\n    #\n    # def posts(this):\n    #     return this.hasMany('Post')                     # posts.user_id\n    #\n    # def profile(this):\n    #     return this.hasOne('Profile')                   # profiles.user_id\n    #\n    # def latestPost(this):\n    #     return this.hasOne('Post').latestOfMany()       # the newest of the user's posts\n    #\n    # def team(this):\n    #     return this.belongsTo('Team')                   # users.team_id\n    #\n    # def roles(this):\n    #     return this.belongsToMany('Role')               # pivot table role_user\n    #\n    # def comments(this):\n    #     return this.hasManyThrough('Comment', 'Post')   # comments on the user's posts\n    #\n    # user.posts is the loaded collection; user.posts() is the relationship, for\n    # user.posts().create({...}) or user.posts().where('published', True).get().\n",
   "1310713d8230ae2d": "from venom.testing import TestCase\n\n\nclass ExampleTest(TestCase):\n    def test_that_true_is_true(this):\n        this.assertTrue(True)\n",
   "13c87e520838799f": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.15,<0.1\", \"venom-orm[mariadb]>=0.0.7,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/0.x/structure#moving-folders\n",
-  "1417105814468fe4": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:iw1eky3S4HTwJyZma+13vTp7y1C+g3EafA3oNrzp9+w=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "14844c4210371e6b": "from venom import env\n\nconfig = {\n    'default': env('DB_CONNECTION', 'sqlite'),\n    'connections': {\n        'sqlite': {\n            'driver': 'sqlite',\n            'database': env('DB_DATABASE', 'database/database.sqlite'),\n        },\n        'mysql': {\n            'driver': 'mysql',\n            'host': env('DB_HOST', '127.0.0.1'),\n            'port': env('DB_PORT', '3306'),\n            'database': env('DB_DATABASE', 'venom'),\n            'username': env('DB_USERNAME', 'root'),\n            'password': env('DB_PASSWORD', ''),\n        },\n        'mariadb': {\n            'driver': 'mariadb',\n            'host': env('DB_HOST', '127.0.0.1'),\n            'port': env('DB_PORT', '3306'),\n            'database': env('DB_DATABASE', 'venom'),\n            'username': env('DB_USERNAME', 'root'),\n            'password': env('DB_PASSWORD', ''),\n        },\n        'pgsql': {\n            'driver': 'pgsql',\n            'host': env('DB_HOST', '127.0.0.1'),\n            'port': env('DB_PORT', '5432'),\n            'database': env('DB_DATABASE', 'venom'),\n            'username': env('DB_USERNAME', 'postgres'),\n            'password': env('DB_PASSWORD', ''),\n        },\n    },\n}\n",
   "150abab2b2c7c33c": "\"\"\"Controllers group the actions of one resource. Create one with `venom make:controller PostController`.\"\"\"\n",
+  "156bf68e3b4c18f1": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:GpPC+VE5eEsEHRM3YSHBDiu3iQF87hLqlZtTZGGCBMA=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "164ee05175106324": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.1,<0.1\", \"venom-orm[mysql]>=0.0.1,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n",
   "1a981ec659a8f449": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.15,<0.1\", \"venom-orm[sqlsrv]>=0.0.8,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/0.x/structure#moving-folders\n",
   "1b5e82dbaae77a9d": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.15,<0.1\", \"venom-orm>=0.0.7,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/0.x/structure#moving-folders\n",
-  "1c83e72685beb200": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:qC72xv8j2Ue+5aSSDOH+hQS0q/JMXWbVO0GzoUEMScM=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "1e02e39881b10e4e": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:gCoF1GzSOIr75ovRw2OcYIi31ZNgm73uBkV38JKYrFk=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "1e82456f4b0a1f89": "\"\"\"Configuration. Each file holds a dict named `config`; read a value with config('app.name').\"\"\"\n",
   "1fd821e2ed22f9d3": "from venom import env\n\n# Third-party credentials. Socialite reads its providers from here: Socialite.driver('github').\nconfig = {\n    'github': {\n        'client_id': env('GITHUB_CLIENT_ID'),\n        'client_secret': env('GITHUB_CLIENT_SECRET'),\n        'redirect': env('GITHUB_REDIRECT_URI', '/auth/github/callback'),\n    },\n    'google': {\n        'client_id': env('GOOGLE_CLIENT_ID'),\n        'client_secret': env('GOOGLE_CLIENT_SECRET'),\n        'redirect': env('GOOGLE_REDIRECT_URI', '/auth/google/callback'),\n    },\n}\n",
+  "1fe2f6607ccea9ef": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:G0aHIxNBU9CIQ2jZmALt6CL9cSssJbIz/JsRx/L4fvs=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "222c97cb8ec53e05": "from venom import Artisan\n\n\n# Closure commands. Class-based ones live in app/Console/Commands (venom make:command).\n@Artisan.command('inspire')\ndef inspire(command):\n    command.comment('Simplicity is the ultimate sophistication.')\n\n\n# Scheduled tasks run when cron calls `venom schedule:run` once a minute\n# (or while `venom schedule:work` is running in development). Uncomment to try:\n#\n# from venom import Schedule\n#\n# Schedule.command('inspire').hourly()\n",
   "240a3e0d37d2e86b": "*\n!.gitignore\n",
   "24d50878a49a9ff7": "\"\"\"API resources shape a model into JSON. Create one with `venom make:resource PostResource`.\"\"\"\n",
   "27892f044dcd8ca1": "\"\"\"The web root. index.py is the entry point; every other file here is served as it is.\"\"\"\n",
-  "2c4c51108f3412ca": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:MQPuiAKP+y6hhVg3VNh0a7zp3yAUlLnHbNQLS7v5Ou4=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
-  "2c92a263361e8ea4": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:k9a0N1MfPLiCoBcWnrsj6jqfrimk+cCQWcp7hPsZuZU=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "27d72bde44f0a1b2": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:JTDc+vE89/XeWG4eHv/YrUFbNor/pL4flM8TUYKaUA4=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "2a22a45e7d6f624b": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:7d9HZajv3/5xth4k5iWmVdwBrG6EG9Rmq0o7HskhHFQ=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlsrv\nDB_HOST=127.0.0.1\nDB_PORT=1433\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=sa\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "2ccc89c001e4b139": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:waQVA6gTY9nyyzMLAB8K3LWLR2Mx/gA9QGVDjhJ2AsQ=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "2de02469cb90a823": "from venom import env\n\nconfig = {\n    'defaults': {'guard': env('AUTH_GUARD', 'web'), 'passwords': 'users'},\n    # Guard drivers: session, token, sanctum, jwt, passport, jwks, oidc, workos, auth0, clerk,\n    # firebase, supabase, okta, keycloak, cognito.\n    'guards': {\n        'web': {'driver': 'session', 'provider': 'users'},\n        'api': {'driver': 'sanctum', 'provider': 'users'},\n    },\n    'providers': {\n        'users': {'driver': 'model', 'model': env('AUTH_MODEL', 'app.Models.User')},\n    },\n    'passwords': {\n        'users': {'provider': 'users', 'table': 'password_reset_tokens', 'expire': 60, 'throttle': 60},\n    },\n    'password_timeout': 10800,\n}\n",
+  "2df43d25289bef2b": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:MkXkCQTw6W1xwo+YChx3rH2ezC4rttA4ioYv2i0TJgw=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "2e5784bb227f4e40": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.14,<0.1\", \"venom-orm>=0.0.7,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/0.x/structure#moving-folders\n",
-  "3115839cadee4c2c": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:89G7dGiZpVhiaR9oD/oMnGyxbpOIjoXBr/uiozcFFPs=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "31d5d6af32b02197": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=1.0,<2\", \"venom-orm[sqlsrv]>=1.0,<2\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/1.x/structure#moving-folders\n",
+  "33149b3797f06631": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:Ff30TF9Th3q1nfIaoHM9DS36NEFvdzqsyzlmFcgtGWw=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "39b48f40b96e9c50": "# Translations for the `messages` group: __('messages.welcome', {'name': 'Ada'})\ntranslations = {\n    'welcome': 'Welcome, :name!',\n    'posts': '{0} No posts yet|{1} One post|[2,*] :count posts',\n}\n",
   "3a8346415443e6d6": "from venom import env\n\nconfig = {\n    'default': env('LOG_CHANNEL', 'stack'),\n    'channels': {\n        'stack': {'driver': 'stack', 'channels': ['single']},\n        'single': {'driver': 'single', 'path': 'storage/logs/venom.log', 'level': env('LOG_LEVEL', 'debug')},\n    },\n}\n",
+  "3c27e384ae041bca": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:NxXNjvTJQEZ6lSNwll/8NbFxJ+CmATyUSoAsmETcI4s=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "3ef9583d11ce10a8": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:v8YsV5QZa/XRS9751+X03dbufAQhn8WYXRn04fJHHVI=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "40a744e8bdb3be25": "from venom import Hash, Str, now\nfrom venomorm import Factory, fake\n\n\nclass UserFactory(Factory):\n    \"\"\"User.factory().create() makes a user whose password is 'password'.\"\"\"\n\n    password = None\n\n    def definition(this) -> dict:\n        # Hashing is slow on purpose, so every fake user shares one hash\n        if UserFactory.password is None:\n            UserFactory.password = Hash.make('password')\n        return {\n            'name': fake().name(),\n            'email': fake().unique().safeEmail(),\n            'email_verified_at': now(),\n            'password': UserFactory.password,\n            'remember_token': Str.random(10),\n        }\n\n    def unverified(this) -> 'UserFactory':\n        \"\"\"User.factory().unverified().create() makes a user who has not confirmed their email.\"\"\"\n        return this.state({'email_verified_at': None})\n",
-  "430d08e0aa0196c6": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:Us546Orf71M0gxKmlgSmk1vEeAk8uyRyPcoC2fANsuI=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "447562cc3c8c1deb": "\"\"\"Console code: commands live in Commands/.\"\"\"\n",
+  "44f6c7847b886f67": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=1.0,<2\", \"venom-orm[pgsql]>=1.0,<2\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/1.x/structure#moving-folders\n",
   "44f8dcb9d73d1a40": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.15,<0.1\", \"venom-orm[pgsql]>=0.0.7,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/0.x/structure#moving-folders\n",
-  "479c9457e9e89889": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:povMjbrLLhC4Sp+uOSXDz2DJYhbuGjWFyPPfiCTDPx4=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
-  "4968b43c961d32ff": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:DFBNBXsyoXCF2f/9ZJbH8dZ4JPcIziFo3nbmJJ5CFXQ=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "48b38078b29fb4c8": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:wg54BNIg+6HAGJclR/qsl1F8NzFLeGNdZ64GdFq7mQE=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "4a8626759d95ad95": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.14,<0.1\", \"venom-orm[mariadb]>=0.0.7,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/0.x/structure#moving-folders\n",
+  "4ba5f0efccad8f93": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:o6cAjcqDHz+GLMd/keVS/EmHcSSHskjQxQEHm7xQnLY=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "4fa6a73c5732b5c6": "from venom import env\n\nconfig = {\n    # The store Cache.get / Cache.put use when none is named: array, database, file, redis or null.\n    'default': env('CACHE_STORE', 'file'),\n    'stores': {\n        'array': {'driver': 'array', 'serialize': False},\n        'database': {'driver': 'database', 'connection': env('DB_CACHE_CONNECTION'), 'table': 'cache',\n                     'lock_table': 'cache_locks'},\n        'file': {'driver': 'file', 'path': 'storage/framework/cache/data'},\n        'redis': {'driver': 'redis', 'connection': 'cache', 'lock_connection': 'default'},\n        'null': {'driver': 'null'},\n    },\n    # Prepended to every key, so two apps can share one Redis or cache table.\n    'prefix': env('CACHE_PREFIX', ''),\n}\n",
   "532cbc0303a76268": "from venom import Controller as BaseController\n\n\nclass Controller(BaseController):\n    \"\"\"Every controller in this app extends this one. Shared helpers go here.\"\"\"\n",
-  "54459763d524beb7": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:aiGirBaIH7SB1s5mTwCRmvWpUsQ/H4A8SbTH5Khm/zY=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlsrv\nDB_HOST=127.0.0.1\nDB_PORT=1433\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=sa\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
-  "550b01285373c4b1": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:mpXqRgGK41yHTf3LXObPNIM4oGOVNdVFa4VzyGUriGw=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "59b30f9f34177955": "\"\"\"Service providers to load, in order.\n\nInstalled packages add their own first, as Laravel's package discovery does: venomorm brings\nvenomorm.venom.DatabaseServiceProvider, which connects config/database.py. To use another ORM,\nturn it off and list that ORM's provider here: dontDiscover = ['venomorm']\n(make:model, make:migration and the other ORM generators write VenomORM code, so they stop working)\n\"\"\"\n\nproviders = [\n    'app.Providers.AppServiceProvider',\n]\n",
   "5b0770a88d89b7a0": "from venom import Route\n\n# Every route in this file is prefixed with /api and uses the api middleware group.\n\n\n@Route.get('/ping')\ndef ping():\n    return {'pong': True}\n",
   "620cf5e81cf87797": "from venom import public\nfrom venomorm import Seeder\nfrom app.Models import User\n\n\nclass DatabaseSeeder(Seeder):\n    @public\n    def run(this):\n        \"\"\"Seed the application's database: venom db:seed\"\"\"\n        # User.factory().count(10).create()\n\n        User.factory().create({\n            'name': 'Test User',\n            'email': 'test@example.com',\n        })\n",
   "62c41fb3d127c644": "\"\"\"Middleware runs before and after an action. Create one with `venom make:middleware EnsureTokenIsValid`.\"\"\"\n",
   "6351ebe17fbee031": "import fs from 'node:fs'\nimport path from 'node:path'\nimport { defineConfig } from 'vite'\n\n// Connects Vite to Venom. While `npm run dev` runs, it writes the dev server's address to\n// public/hot, which is how @vite knows to load from it, and it reloads the browser when a\n// view, a route or a translation changes. `npm run build` writes the finished files and\n// their manifest to public/build.\nfunction venom({ input, refresh = ['resources/views', 'routes', 'lang'] }) {\n    const hotFile = path.resolve('public/hot')\n    return {\n        name: 'venom',\n        config: (userConfig, { command }) => ({\n            base: command === 'build' ? '/build/' : '',\n            publicDir: false,\n            build: {\n                manifest: 'manifest.json',\n                outDir: 'public/build',\n                emptyOutDir: true,\n                rollupOptions: { input },\n            },\n            server: {\n                strictPort: true,\n                origin: userConfig.server?.origin ?? `http://localhost:${userConfig.server?.port ?? 5173}`,\n            },\n        }),\n        configureServer(server) {\n            server.httpServer?.once('listening', () => fs.writeFileSync(hotFile, server.config.server.origin))\n            process.on('exit', () => fs.rmSync(hotFile, { force: true }))\n            for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) {\n                process.on(signal, () => process.exit())\n            }\n            const watched = refresh.map((folder) => path.resolve(folder))\n            server.watcher.add(watched)\n            server.watcher.on('change', (file) => {\n                if (watched.some((folder) => path.resolve(file).startsWith(folder))) {\n                    server.ws.send({ type: 'full-reload', path: '*' })\n                }\n            })\n        },\n    }\n}\n\nexport default defineConfig({\n    plugins: [\n        venom({ input: ['resources/css/app.css', 'resources/js/app.js'] }),\n    ],\n})\n",
-  "64786d42050ca8b6": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:3YAf2R90TD5d8XHhDIK/Cl3dCVU9YJftBGuad6rvzdo=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "63a6c9b5939d718f": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:5IrM/hssyBqstuRs9UpskF1e6oijb5edxLFVJ/lFgMg=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "6bf4a46ad01ffdbe": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:+SPQDpvOFJypr3nVtW/qD7vl9qmJwm1XuhiydaclyMs=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "702d0ffcd41ea3da": "from venomorm import Migration, Schema\n\n\nclass CreateUsersTable(Migration):\n    def up(this):\n        with Schema.create('users') as table:\n            table.id()\n            table.string('name')\n            table.string('email').unique()\n            table.timestamp('email_verified_at').nullable()\n            table.string('password')\n            table.rememberToken()\n            table.timestamps()\n\n        with Schema.create('password_reset_tokens') as table:\n            table.string('email').primary()\n            table.string('token')\n            table.timestamp('created_at').nullable()\n\n        with Schema.create('sessions') as table:\n            table.string('id').primary()\n            table.unsignedBigInteger('user_id').nullable().index()\n            table.string('ip_address', 45).nullable()\n            table.text('user_agent').nullable()\n            table.longText('payload')\n            table.integer('last_activity').index()\n\n    def down(this):\n        Schema.dropIfExists('sessions')\n        Schema.dropIfExists('password_reset_tokens')\n        Schema.dropIfExists('users')\n",
   "70f8e71cb7a5e15e": "\"\"\"Build the application. `venom serve` and public/index.py both start here.\"\"\"\n\nfrom pathlib import Path\n\nfrom venom import Application\n\napp = Application(Path(__file__).resolve().parent.parent)\n",
   "72b8a78b26df8d6f": "from venom import env\n\nconfig = {\n    # sync runs jobs right away; database and redis need `venom queue:work` running.\n    'default': env('QUEUE_CONNECTION', 'sync'),\n    'connections': {\n        'sync': {'driver': 'sync'},\n        'database': {'driver': 'database', 'connection': env('DB_QUEUE_CONNECTION'), 'table': 'jobs',\n                     'queue': 'default', 'retry_after': 90, 'after_commit': False},\n        'redis': {'driver': 'redis', 'connection': 'default', 'queue': 'default', 'retry_after': 90,\n                  'block_for': None, 'after_commit': False},\n        'null': {'driver': 'null'},\n    },\n    # Where jobs that ran out of tries are kept. `venom queue:failed` lists them.\n    'failed': {'driver': 'database', 'database': env('DB_CONNECTION'), 'table': 'failed_jobs'},\n}\n",
@@ -57,6 +62,7 @@
   "74d3eaebd7d20ff7": "from venom import env\n\nconfig = {\n    'default': env('DB_CONNECTION', 'sqlite'),\n    'connections': {\n        'sqlite': {\n            'driver': 'sqlite',\n            'database': env('DB_DATABASE', 'database/database.sqlite'),\n        },\n        'mysql': {\n            'driver': 'mysql',\n            'host': env('DB_HOST', '127.0.0.1'),\n            'port': env('DB_PORT', '3306'),\n            'database': env('DB_DATABASE', 'venom'),\n            'username': env('DB_USERNAME', 'root'),\n            'password': env('DB_PASSWORD', ''),\n        },\n        'mariadb': {\n            'driver': 'mariadb',\n            'host': env('DB_HOST', '127.0.0.1'),\n            'port': env('DB_PORT', '3306'),\n            'database': env('DB_DATABASE', 'venom'),\n            'username': env('DB_USERNAME', 'root'),\n            'password': env('DB_PASSWORD', ''),\n        },\n        'pgsql': {\n            'driver': 'pgsql',\n            'host': env('DB_HOST', '127.0.0.1'),\n            'port': env('DB_PORT', '5432'),\n            'database': env('DB_DATABASE', 'venom'),\n            'username': env('DB_USERNAME', 'postgres'),\n            'password': env('DB_PASSWORD', ''),\n        },\n        'sqlsrv': {\n            'driver': 'sqlsrv',\n            'host': env('DB_HOST', '127.0.0.1'),\n            'port': env('DB_PORT', '1433'),\n            'database': env('DB_DATABASE', 'venom'),\n            'username': env('DB_USERNAME', 'sa'),\n            'password': env('DB_PASSWORD', ''),\n        },\n    },\n}\n",
   "79bcc1078752156c": "\"\"\"Feature tests: requests to the application and the responses it gives.\"\"\"\n",
   "7f59dcdaa72a7d58": "from venom import env\n\nconfig = {\n    'name': env('APP_NAME', 'Venom'),\n    'env': env('APP_ENV', 'production'),\n    'debug': env('APP_DEBUG', False),\n    'url': env('APP_URL', 'http://localhost'),\n    'timezone': 'UTC',\n    'locale': 'en',\n    'key': env('APP_KEY'),\n    # Proxies whose X-Forwarded-* headers are believed. Unset: loopback and private networks.\n    # '*' trusts every proxy, 'none' trusts none, or list addresses and ranges, comma separated.\n    'trusted_proxies': env('TRUSTED_PROXIES'),\n}\n",
+  "7f5e871ba17ac8f9": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:r0LmZ8jUUw2c3yvquH7jxKcp0oUJY70GN9FIMiAKxbE=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlsrv\nDB_HOST=127.0.0.1\nDB_PORT=1433\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=sa\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "7fed37218e808335": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.15,<0.1\", \"venom-orm[mysql]>=0.0.7,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/0.x/structure#moving-folders\n",
   "826898d0b9dc339f": "\"\"\"Form requests validate input before the action runs. Create one with `venom make:request StorePostRequest`.\"\"\"\n",
   "82bbcafd7c8e4e8d": "\"\"\"Migrations, factories and seeders.\"\"\"\n",
@@ -66,103 +72,141 @@
   "8a00327ead491868": ".venv/\n__pycache__/\n*.py[cod]\n.env\n.env.backup\n*.sqlite\nstorage/app/*\n!storage/app/public/\nstorage/framework/cache/*\nstorage/framework/sessions/*\nstorage/framework/views/*\nstorage/logs/*\n!**/.gitkeep\nnode_modules/\npublic/build/\npublic/hot\n",
   "8ac368c81fee470f": ".venv/\n__pycache__/\n*.py[cod]\n.env\n.env.backup\n*.sqlite\nstorage/app/*\n!storage/app/public/\nstorage/framework/cache/*\nstorage/framework/sessions/*\nstorage/framework/views/*\nstorage/logs/*\n!**/.gitkeep\n",
   "8c8c8ab35e3cbac4": "*.sqlite\n*.sqlite-journal\n",
-  "8f3cda7c5498a38a": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:AQQE1GeV8I0Qjv2zaK9bbzgVIibLrIUthiGHPAkgDlo=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "8e72d35d78f517e9": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:L4Mn4DHh2q9fmR4y6nBCaMYBbKKDZhHpVI4pgRsyjV0=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "8f8bdb5cb95f1765": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=1.0,<2\", \"venom-orm[mysql]>=1.0,<2\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/1.x/structure#moving-folders\n",
+  "8fa5ff409d4842d0": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:hlkSxYnYfohn6nCKaqBVPj4nXZ5Mgyz5b2LCXKyL4Mk=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "9023d1f60e290a4c": "\"\"\"Eloquent-style models. Create one with `venom make:model Post -mf` (with a migration and factory).\n\nEach model is imported here, so `from app.Models import User` works.\n\"\"\"\n\nfrom .User import User\n",
+  "903e12368cf98514": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:KCWpCibpXX5CxSyzbfILEKvsEGg8PP3rXHs7y8j7m4k=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlsrv\nDB_HOST=127.0.0.1\nDB_PORT=1433\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=sa\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "91031a28e1529ade": "from venom import env\n\n# pbkdf2 needs nothing installed; bcrypt and argon2 come from venom-auth[bcrypt] / [argon2].\nconfig = {\n    'driver': env('HASH_DRIVER', 'pbkdf2'),\n    'pbkdf2': {'iterations': env('PBKDF2_ITERATIONS', 600000)},\n    'bcrypt': {'rounds': env('BCRYPT_ROUNDS', 12)},\n    'argon2': {'memory': 65536, 'threads': 1, 'time': 4},\n}\n",
-  "947beec51c55e70e": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:KxuLBiMihw5A8iN+AgBMQ8XfJqez+BhB7z8IM9cK4Qg=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlsrv\nDB_HOST=127.0.0.1\nDB_PORT=1433\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=sa\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "95f6594ba7b4d603": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:1r5cPBkLEh9akd5zfpQOIo4KnHBMBa9Nfw/sdxKHDOs=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlsrv\nDB_HOST=127.0.0.1\nDB_PORT=1433\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=sa\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "980b18ff8227e6ac": "from venom.testing import TestCase\n\n\nclass ExampleTest(TestCase):\n    def test_the_application_returns_a_successful_response(this):\n        response = this.get('/')\n        response.assertStatus(200)\n",
   "991c88fba7451a06": "{\n    \"python.defaultInterpreterPath\": \"${workspaceFolder}/.venv/Scripts/python.exe\"\n}\n",
+  "994c38b72649f615": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:/nvoiyJW/hD5Pymze4b2GdxNQLyvSoBaUzk4vkolM98=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "9ae70e2e30e6172a": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:tJ3YZK4grmh/xJOIDqxw6DF/PvuS5TrVP6zucgJ3nFY=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "9c3622de788cfd8c": "/* Your styles. Load them in a view with @vite(['resources/css/app.css', 'resources/js/app.js']). */\n",
-  "9ddbe9700f65d275": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:GbtjVfj+yYT0TqzOxfFLlfN5iEv4iZ95voDivN5iqKI=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "a523c372b1126ec8": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:uYsxeY/bZvmF4aLdKuMgwl2mciN/hRwWbK0dXeoS3rg=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "a537b5f91051bcee": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:glerkUjViHinotlzLncZZimGZB1hHxjJHJcR42JVUBc=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "a5e025fa10a19023": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.14,<0.1\", \"venom-orm[pgsql]>=0.0.7,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/0.x/structure#moving-folders\n",
+  "a73bcbf7f2f9edb5": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:olUhvTM5t8iSkKJSuJvcc7Q5wITGpHBwAz9fxxDXtLg=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "a79bdfb1e3aff301": "from venom import env\n\nconfig = {\n    'name': env('APP_NAME', 'Venom'),\n    'env': env('APP_ENV', 'production'),\n    'debug': env('APP_DEBUG', False),\n    'url': env('APP_URL', 'http://localhost'),\n    'timezone': 'UTC',\n    'locale': 'en',\n    'key': env('APP_KEY'),\n}\n",
-  "ab064cefbdb450b2": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:PkF+7MrPNIdLCZWCxFVNs1coYs88s1IlNOCMJxeMUtc=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "abbba6f68c93daf1": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:zWir2DZmvS6jAH4ynvC+kya8vepJUI+38WOqy7nDM4Y=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "adc8afa2a7282fcc": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:TmpLH7A005Urk6/721qsL/50NxmmcUEFCnDyAx8bMx0=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "b23aac3aba8eeb33": "from venom import env\n\nconfig = {\n    'driver': env('SESSION_DRIVER', 'file'),  # file, cookie, database or array\n    'lifetime': env('SESSION_LIFETIME', 120),\n    'expire_on_close': False,\n    'files': 'storage/framework/sessions',\n    'connection': env('SESSION_CONNECTION'),\n    'table': env('SESSION_TABLE', 'sessions'),\n    'lottery': [2, 100],\n    'cookie': env('SESSION_COOKIE'),\n    'path': '/',\n    'domain': env('SESSION_DOMAIN'),\n    'secure': env('SESSION_SECURE_COOKIE', False),\n    'http_only': True,\n    'same_site': 'lax',\n}\n",
   "b34aaeb637bff659": "// Your JavaScript. `npm run dev` serves it while you work; `npm run build` writes it to public/build.\n",
-  "b4c45021a5af0da9": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:YDL1tEy1TO59nscdlFobpT8G5u4ftSMFTPS6n6kWQF8=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "b50941f7f92d77a6": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:nBWfZAdaImjqIFZI7EAhJDyp7FWcdriTOBxYoPFt/Fc=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "b5eed816228f58c5": "from venom import env\n\nconfig = {\n    # The disk Storage.put / Storage.get use when none is named.\n    'default': env('FILESYSTEM_DISK', 'local'),\n    'disks': {\n        'local': {'driver': 'local', 'root': 'storage/app/private', 'serve': True, 'throw': False},\n        'public': {'driver': 'local', 'root': 'storage/app/public', 'url': env('APP_URL', 'http://localhost:8000') + '/storage',\n                   'visibility': 'public', 'serve': True, 'throw': False},\n        's3': {'driver': 's3', 'key': env('AWS_ACCESS_KEY_ID'), 'secret': env('AWS_SECRET_ACCESS_KEY'),\n               'region': env('AWS_DEFAULT_REGION', 'us-east-1'), 'bucket': env('AWS_BUCKET'), 'url': env('AWS_URL'),\n               'endpoint': env('AWS_ENDPOINT'), 'use_path_style_endpoint': False, 'throw': False},\n    },\n    # `venom storage:link` creates these links, so files on the public disk are reachable from the web.\n    'links': {'public/storage': 'storage/app/public'},\n}\n",
-  "b5f86fe36d8a6da4": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:5edzr8atpz5BQYHVF+ZxPYJrzjvS7lL9m/bgdbRQYPM=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
-  "b6cbb6a91d837c8e": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:UOEC704JdmKBC7228hLO/IZahJCnu+V8xWAcGxs/MUE=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
-  "b88395d5cf8a328c": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:i6tQGdMIUqKEyXR9VjdFG/hznAy4i0xgdTMznUGORiE=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "b8f04dd1fa931913": "\"\"\"Entry point for Passenger: cPanel's \"Setup Python App\", Plesk and Apache with Passenger.\n\nPoint the hosting panel's Python app at this folder; Passenger imports `application` from here.\nPlain Apache without Passenger: run `venom install:apache` on the server instead.\n\"\"\"\n\nimport sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).resolve().parent))\n\nfrom public.index import application  # noqa: E402\n",
+  "b91f4fd74547e800": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:TVdaf/L8QgiNr0DBtU/5br26b3RRK6Delph+K5EzZZA=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "bb21590216cfc309": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.1,<0.1\", \"venom-orm>=0.0.1,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n",
+  "bec678686b45c5eb": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:5G9sph03XL0s3IE4j7fa85JiUp5TI+h5200kttIsyz4=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "bf23828405e32d75": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:3mx0b9dA9wS9Q9C7xW9ITbvmqiLCdt7XgadBp+qq/8s=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "bfe92d680546994b": "from venom import Authenticatable, HasApiTokens, MustVerifyEmail\nfrom venomorm import HasFactory, Model\n\n\nclass User(HasFactory, Model, Authenticatable, HasApiTokens, MustVerifyEmail):\n    fillable = ['name', 'email', 'password']\n    hidden = ['password', 'remember_token']\n    casts = {'email_verified_at': 'datetime'}\n\n    # Relationships are class attributes. Add `from venomorm import HasMany` (and the rest) to use them:\n    #\n    # posts      = HasMany('Post')                     # posts.user_id\n    # profile    = HasOne('Profile')                   # profiles.user_id\n    # latestPost = HasOne('Post').latestOfMany()       # the newest of the user's posts\n    # team       = BelongsTo('Team')                   # users.team_id\n    # roles      = BelongsToMany('Role')               # pivot table role_user\n    # comments   = HasManyThrough('Comment', 'Post')   # comments on the user's posts\n    # avatar     = MorphOne('Image', 'imageable')      # images.imageable_type + imageable_id\n    #\n    # user.posts is the loaded collection; user.posts() is the relationship, for\n    # user.posts().create({...}) or user.posts().where('published', True).get().\n",
-  "cc29c3486e2d9626": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:Xd2eZap+jD7IMXke5n2++gHugY3OHdhzclGDQ3MrIks=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
-  "d165916aae8a0233": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:vUG061nFwU6sLpUHaW9ZN4QcJ1Ub2gs0j4VUzlRVVTM=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "c5624b6d3dbb423c": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:X88LnL+AzcOrPlF/3RbXpKd8ETdir4LjuEm6vWqVByE=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "c874e44a10d1aa1a": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:ie7BqOkBECLGY+h91KJasxb7JD/39OK3b/6sMelS/ss=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "d1a0230e26ab5f5f": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.13,<0.1\", \"venom-orm[pgsql]>=0.0.6,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n",
   "d1f9f9a2f3241b41": "\"\"\"Tests, run with `pytest`. Feature/ tests make requests to the app; Unit/ tests check one piece alone.\"\"\"\n",
   "d2008c1d8a6b8b7f": "from venom import Route, view\n\n\n@Route.get('/')\ndef welcome():\n    return view('welcome')\n",
   "d25f97fc8fbb7921": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.13,<0.1\", \"venom-orm>=0.0.6,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n",
   "d4871275fbb536f9": "\"\"\"Class-based console commands, found automatically. Create one with `venom make:command SendEmails`.\"\"\"\n",
+  "d54d63ef99be3e72": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:Mp7LEsYZym9HqPrbc2NW0cAygybe8QEIGyLNQaXNJOo=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "d68c56e2bedefb99": "# VenomUpgradeApp\n\nA Venom application.\n\n```\nvenom serve\n```\n",
-  "d80a8e486273102a": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:oK6ZxE4lbMdKEYciyfKEO0mXW/0cgRKe7VBePi2KJFU=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "d815c56ab91d599a": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.1,<0.1\", \"venom-orm[mariadb]>=0.0.1,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n",
   "d951b24cacbb467f": "from venom import env\n\n# Laravel's config/mail.php. MAIL_MAILER picks the mailer; log keeps every message in storage/logs.\nconfig = {\n    'default': env('MAIL_MAILER', 'log'),\n    'mailers': {\n        'smtp': {\n            'transport': 'smtp',\n            'host': env('MAIL_HOST', '127.0.0.1'),\n            'port': env('MAIL_PORT', 2525),\n            'encryption': env('MAIL_ENCRYPTION', 'tls'),\n            'username': env('MAIL_USERNAME'),\n            'password': env('MAIL_PASSWORD'),\n        },\n        'ses': {'transport': 'ses'},\n        'postmark': {'transport': 'postmark'},\n        'resend': {'transport': 'resend'},\n        'mailgun': {'transport': 'mailgun'},\n        'sendmail': {'transport': 'sendmail', 'path': env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -bs -i')},\n        'log': {'transport': 'log', 'channel': env('MAIL_LOG_CHANNEL')},\n        'array': {'transport': 'array'},\n        'failover': {'transport': 'failover', 'mailers': ['smtp', 'log']},\n        'roundrobin': {'transport': 'roundrobin', 'mailers': ['ses', 'postmark']},\n    },\n    'from': {\n        'address': env('MAIL_FROM_ADDRESS', 'hello@example.com'),\n        'name': env('MAIL_FROM_NAME', 'Example'),\n    },\n    # Markdown mail: the theme and where published components live (venom mail:publish)\n    'markdown': {'theme': 'default', 'paths': []},\n}\n",
+  "da2c49e05a4f5c16": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:mj+YLqcEsZ3qn78PUdwjPPe9r8nE6W2zXTVqXZ+78oU=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "da37a1afca64f7b7": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:HAcrN5TxDtNQLqmh+rcd6fOmbaU5fXsVwhoDD+OkU/M=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "da42fb5cb68455cb": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:bkBQX0J0ZaLqKWdwY6irr5RGAZ3JHIoSN4Qx1IxgBRo=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "db719fc45bd0a9aa": "\"\"\"Seeders fill the database with data. Run them with `venom db:seed`.\"\"\"\n",
   "dbc9cefa58d42e5e": "{\n    \"private\": true,\n    \"type\": \"module\",\n    \"scripts\": {\n        \"dev\": \"vite\",\n        \"build\": \"vite build\"\n    },\n    \"devDependencies\": {\n        \"vite\": \"^8.0.0\"\n    }\n}\n",
-  "e24229a36c49c29c": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:viK1O59wHAk49e2RmZG559an3wcivOX9LctkZ59CV4E=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "e3b0c44298fc1c14": "",
   "e5c4b84484ee4216": "User-agent: *\nDisallow:\n",
   "e6211dd0a714caf4": "\"\"\"Routes: web.py for pages, api.py for /api, console.py for closure commands and the schedule.\"\"\"\n",
+  "e922d57bce8a1802": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:O89kbNzNhY4lGY+Lipl3/xqoG7eiHC4HBW9eQnaqg8I=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "e9b3a868bf7f6fe2": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=0.0.13,<0.1\", \"venom-orm[mariadb]>=0.0.6,<0.1\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n",
   "eb5d0abb9109e733": "from venom import ServiceProvider, public\n\n\nclass AppServiceProvider(ServiceProvider):\n    @public\n    def register(this):\n        \"\"\"Bind things into the container. Runs before every provider has booted.\"\"\"\n        pass\n\n    @public\n    def boot(this):\n        \"\"\"Runs once every provider is registered. Gates, observers and macros go here.\"\"\"\n        pass\n",
-  "ebf7ed7afe3d2ddf": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:oYlLB4kP1rOl18pMKYX2TXTfVGQnIqukCXknG2m3FuI=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "ef0fbc9ce7bcac1c": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:n9k9QB8Z/ZtKEzFQX+pVtaJVBdvj9T/c038j974DLEE=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "ef30c5bfa4c05c9b": "[project]\nname = \"venomupgradeapp\"\nversion = \"0.1.0\"\nrequires-python = \">=3.11\"\ndependencies = [\"venom-framework>=1.0,<2\", \"venom-orm>=1.0,<2\"]\n\n[project.optional-dependencies]\ndev = [\"pytest>=8\"]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npython_files = [\"*Test.py\", \"test_*.py\"]\n\n# Where `venom make:*` writes each kind of class, and where Venom finds it again.\n# Every folder below is the default; uncomment a line and change it to move that kind.\n[tool.venom.paths]\n# models = \"app/Models\"\n# controllers = \"app/Http/Controllers\"\n# policies = \"app/Policies\"\n# migrations = \"database/migrations\"\n# seeders = \"database/seeders\"\n# factories = \"database/factories\"\n# views = \"resources/views\"\n# Every kind: https://venom.twelveai.app/docs/1.x/structure#moving-folders\n",
+  "f23171c6f81081e8": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:dTc2cYMMNhLBC8KoLVNFjqAc42+kfZ5n0kF791A1TNE=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "f588a4399d35ac19": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:FssCWBsVlp+WKjvE9W4+RyZQmppZ4DcnJ3chCvUMbU0=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=sqlite\n# DB_DATABASE=database/database.sqlite\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "f5f0c3647dda91e0": "\"\"\"Policies decide who may do what to a model. Create one with `venom make:policy PostPolicy --model=Post`.\"\"\"\n",
   "f7c7e8034a8acb74": "\"\"\"Starts the application. app.py builds it; providers.py lists the service providers.\"\"\"\n",
-  "f8c64ce35d25c44a": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:tgpR2GnLdJE12ujshbhNT8Yq+CenoYjXON7OFhqbojw=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
-  "fcb7296e280f319e": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:F/v/PtmWfEaXqUt1Q2uXZPVJPK4QVl6iSK4df+UWEYE=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mysql\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "f9567846b89d1a6b": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:oOpie6u76PO5LwLknPxHqx3YdHnNFhgHA65iUBkA56I=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "fac46b9dbdffed0a": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:8tgUPHF6JY8RLMsxyyCyd7B7J4nWeJZdWGICoB4/zo0=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "fcc69a54399972b0": "\"\"\"Unit tests: one class or function at a time.\"\"\"\n",
-  "fccf779bfbb6fa7d": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:UHBuVcAwgPQsnmkkqzVwq+VdlrjYGTNDg2zoo+7D+Xw=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=pgsql\nDB_HOST=127.0.0.1\nDB_PORT=5432\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=postgres\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
+  "fd07052e65a859f6": "APP_NAME=VenomUpgradeApp\nAPP_ENV=local\nAPP_KEY=base64:Z7glSNl2fkTLHr3iS9XkUDOwVHWjlZldtE0d3EpNSGQ=\nAPP_DEBUG=true\nAPP_URL=http://localhost:8000\n\nLOG_CHANNEL=stack\n\nDB_CONNECTION=mariadb\nDB_HOST=127.0.0.1\nDB_PORT=3306\nDB_DATABASE=venomupgradeapp\nDB_USERNAME=root\nDB_PASSWORD=\n\nSESSION_DRIVER=file\nCACHE_STORE=file\nQUEUE_CONNECTION=sync\n\nMAIL_MAILER=log\nMAIL_HOST=127.0.0.1\nMAIL_PORT=2525\nMAIL_USERNAME=null\nMAIL_PASSWORD=null\nMAIL_ENCRYPTION=null\nMAIL_FROM_ADDRESS=hello@example.com\nMAIL_FROM_NAME=VenomUpgradeApp\n",
   "ff6e4c88bf53ae85": "\"\"\"Everything that handles a web request: controllers, middleware, form requests, API resources.\"\"\"\n"
  },
  "files": {
   ".env.example": {
+   "0.0.10": {
+    "mariadb": "fac46b9dbdffed0a",
+    "mysql": "994c38b72649f615",
+    "pgsql": "48b38078b29fb4c8",
+    "sqlite": "bf23828405e32d75",
+    "sqlsrv": "95f6594ba7b4d603"
+   },
    "0.0.2": {
-    "mariadb": "550b01285373c4b1",
-    "mysql": "1c83e72685beb200",
-    "pgsql": "fccf779bfbb6fa7d",
-    "sqlite": "1417105814468fe4"
+    "mariadb": "ef0fbc9ce7bcac1c",
+    "mysql": "b91f4fd74547e800",
+    "pgsql": "3c27e384ae041bca",
+    "sqlite": "2ccc89c001e4b139"
    },
    "0.0.3": {
-    "mariadb": "3115839cadee4c2c",
-    "mysql": "ab064cefbdb450b2",
-    "pgsql": "e24229a36c49c29c",
-    "sqlite": "d80a8e486273102a"
+    "mariadb": "8fa5ff409d4842d0",
+    "mysql": "a73bcbf7f2f9edb5",
+    "pgsql": "9ae70e2e30e6172a",
+    "sqlite": "da42fb5cb68455cb"
    },
    "0.0.4": {
-    "mariadb": "f8c64ce35d25c44a",
-    "mysql": "4968b43c961d32ff",
-    "pgsql": "085be794cde308d5",
-    "sqlite": "cc29c3486e2d9626"
+    "mariadb": "abbba6f68c93daf1",
+    "mysql": "08cc2f949b4885e5",
+    "pgsql": "f9567846b89d1a6b",
+    "sqlite": "a523c372b1126ec8"
    },
    "0.0.5": {
-    "mariadb": "430d08e0aa0196c6",
-    "mysql": "d165916aae8a0233",
-    "pgsql": "479c9457e9e89889",
-    "sqlite": "2c4c51108f3412ca"
+    "mariadb": "3ef9583d11ce10a8",
+    "mysql": "6bf4a46ad01ffdbe",
+    "pgsql": "33149b3797f06631",
+    "sqlite": "1e02e39881b10e4e"
    },
    "0.0.6": {
-    "mariadb": "b88395d5cf8a328c",
-    "mysql": "b4c45021a5af0da9",
-    "pgsql": "b5f86fe36d8a6da4",
-    "sqlite": "2c92a263361e8ea4"
+    "mariadb": "b50941f7f92d77a6",
+    "mysql": "4ba5f0efccad8f93",
+    "pgsql": "c5624b6d3dbb423c",
+    "sqlite": "63a6c9b5939d718f"
    },
    "0.0.7": {
-    "mariadb": "8f3cda7c5498a38a",
-    "mysql": "fcb7296e280f319e",
-    "pgsql": "ebf7ed7afe3d2ddf",
-    "sqlite": "0fa30010ae03185a",
-    "sqlsrv": "947beec51c55e70e"
+    "mariadb": "2df43d25289bef2b",
+    "mysql": "f23171c6f81081e8",
+    "pgsql": "156bf68e3b4c18f1",
+    "sqlite": "d54d63ef99be3e72",
+    "sqlsrv": "903e12368cf98514"
    },
    "0.0.8": {
-    "mariadb": "9ddbe9700f65d275",
-    "mysql": "64786d42050ca8b6",
-    "pgsql": "0317910c2268fecf",
-    "sqlite": "b6cbb6a91d837c8e",
-    "sqlsrv": "54459763d524beb7"
+    "mariadb": "adc8afa2a7282fcc",
+    "mysql": "8e72d35d78f517e9",
+    "pgsql": "bec678686b45c5eb",
+    "sqlite": "f588a4399d35ac19",
+    "sqlsrv": "7f5e871ba17ac8f9"
+   },
+   "0.0.9": {
+    "mariadb": "27d72bde44f0a1b2",
+    "mysql": "e922d57bce8a1802",
+    "pgsql": "c874e44a10d1aa1a",
+    "sqlite": "a537b5f91051bcee",
+    "sqlsrv": "2a22a45e7d6f624b"
+   },
+   "1.0.0": {
+    "mariadb": "fd07052e65a859f6",
+    "mysql": "da37a1afca64f7b7",
+    "pgsql": "1fe2f6607ccea9ef",
+    "sqlite": "da2c49e05a4f5c16",
+    "sqlsrv": "03fa49b2c1b279ba"
    }
   },
   ".gitignore": {
+   "0.0.10": {
+    "*": "8a00327ead491868"
+   },
    "0.0.2": {
     "*": "8ac368c81fee470f"
    },
@@ -182,10 +226,19 @@
     "*": "8a00327ead491868"
    },
    "0.0.8": {
+    "*": "8a00327ead491868"
+   },
+   "0.0.9": {
+    "*": "8a00327ead491868"
+   },
+   "1.0.0": {
     "*": "8a00327ead491868"
    }
   },
   ".vscode/settings.json": {
+   "0.0.10": {
+    "*": "991c88fba7451a06"
+   },
    "0.0.2": {
     "*": "991c88fba7451a06"
    },
@@ -205,10 +258,19 @@
     "*": "991c88fba7451a06"
    },
    "0.0.8": {
+    "*": "991c88fba7451a06"
+   },
+   "0.0.9": {
+    "*": "991c88fba7451a06"
+   },
+   "1.0.0": {
     "*": "991c88fba7451a06"
    }
   },
   "README.md": {
+   "0.0.10": {
+    "*": "d68c56e2bedefb99"
+   },
    "0.0.2": {
     "*": "d68c56e2bedefb99"
    },
@@ -228,10 +290,19 @@
     "*": "d68c56e2bedefb99"
    },
    "0.0.8": {
+    "*": "d68c56e2bedefb99"
+   },
+   "0.0.9": {
+    "*": "d68c56e2bedefb99"
+   },
+   "1.0.0": {
     "*": "d68c56e2bedefb99"
    }
   },
   "app/Console/Commands/__init__.py": {
+   "0.0.10": {
+    "*": "d4871275fbb536f9"
+   },
    "0.0.2": {
     "*": "d4871275fbb536f9"
    },
@@ -251,10 +322,19 @@
     "*": "d4871275fbb536f9"
    },
    "0.0.8": {
+    "*": "d4871275fbb536f9"
+   },
+   "0.0.9": {
+    "*": "d4871275fbb536f9"
+   },
+   "1.0.0": {
     "*": "d4871275fbb536f9"
    }
   },
   "app/Console/__init__.py": {
+   "0.0.10": {
+    "*": "447562cc3c8c1deb"
+   },
    "0.0.2": {
     "*": "447562cc3c8c1deb"
    },
@@ -274,10 +354,19 @@
     "*": "447562cc3c8c1deb"
    },
    "0.0.8": {
+    "*": "447562cc3c8c1deb"
+   },
+   "0.0.9": {
+    "*": "447562cc3c8c1deb"
+   },
+   "1.0.0": {
     "*": "447562cc3c8c1deb"
    }
   },
   "app/Http/Controllers/Controller.py": {
+   "0.0.10": {
+    "*": "532cbc0303a76268"
+   },
    "0.0.2": {
     "*": "532cbc0303a76268"
    },
@@ -297,10 +386,19 @@
     "*": "532cbc0303a76268"
    },
    "0.0.8": {
+    "*": "532cbc0303a76268"
+   },
+   "0.0.9": {
+    "*": "532cbc0303a76268"
+   },
+   "1.0.0": {
     "*": "532cbc0303a76268"
    }
   },
   "app/Http/Controllers/__init__.py": {
+   "0.0.10": {
+    "*": "150abab2b2c7c33c"
+   },
    "0.0.2": {
     "*": "150abab2b2c7c33c"
    },
@@ -320,10 +418,19 @@
     "*": "150abab2b2c7c33c"
    },
    "0.0.8": {
+    "*": "150abab2b2c7c33c"
+   },
+   "0.0.9": {
+    "*": "150abab2b2c7c33c"
+   },
+   "1.0.0": {
     "*": "150abab2b2c7c33c"
    }
   },
   "app/Http/Middleware/__init__.py": {
+   "0.0.10": {
+    "*": "62c41fb3d127c644"
+   },
    "0.0.2": {
     "*": "62c41fb3d127c644"
    },
@@ -343,10 +450,19 @@
     "*": "62c41fb3d127c644"
    },
    "0.0.8": {
+    "*": "62c41fb3d127c644"
+   },
+   "0.0.9": {
+    "*": "62c41fb3d127c644"
+   },
+   "1.0.0": {
     "*": "62c41fb3d127c644"
    }
   },
   "app/Http/Requests/__init__.py": {
+   "0.0.10": {
+    "*": "826898d0b9dc339f"
+   },
    "0.0.2": {
     "*": "826898d0b9dc339f"
    },
@@ -366,10 +482,19 @@
     "*": "826898d0b9dc339f"
    },
    "0.0.8": {
+    "*": "826898d0b9dc339f"
+   },
+   "0.0.9": {
+    "*": "826898d0b9dc339f"
+   },
+   "1.0.0": {
     "*": "826898d0b9dc339f"
    }
   },
   "app/Http/Resources/__init__.py": {
+   "0.0.10": {
+    "*": "24d50878a49a9ff7"
+   },
    "0.0.2": {
     "*": "24d50878a49a9ff7"
    },
@@ -389,10 +514,19 @@
     "*": "24d50878a49a9ff7"
    },
    "0.0.8": {
+    "*": "24d50878a49a9ff7"
+   },
+   "0.0.9": {
+    "*": "24d50878a49a9ff7"
+   },
+   "1.0.0": {
     "*": "24d50878a49a9ff7"
    }
   },
   "app/Http/__init__.py": {
+   "0.0.10": {
+    "*": "ff6e4c88bf53ae85"
+   },
    "0.0.2": {
     "*": "ff6e4c88bf53ae85"
    },
@@ -413,9 +547,18 @@
    },
    "0.0.8": {
     "*": "ff6e4c88bf53ae85"
+   },
+   "0.0.9": {
+    "*": "ff6e4c88bf53ae85"
+   },
+   "1.0.0": {
+    "*": "ff6e4c88bf53ae85"
    }
   },
   "app/Models/User.py": {
+   "0.0.10": {
+    "*": "0fd59243a15704e2"
+   },
    "0.0.2": {
     "*": "bfe92d680546994b"
    },
@@ -436,9 +579,18 @@
    },
    "0.0.8": {
     "*": "0fd59243a15704e2"
+   },
+   "0.0.9": {
+    "*": "0fd59243a15704e2"
+   },
+   "1.0.0": {
+    "*": "0fd59243a15704e2"
    }
   },
   "app/Models/__init__.py": {
+   "0.0.10": {
+    "*": "9023d1f60e290a4c"
+   },
    "0.0.2": {
     "*": "9023d1f60e290a4c"
    },
@@ -458,10 +610,19 @@
     "*": "9023d1f60e290a4c"
    },
    "0.0.8": {
+    "*": "9023d1f60e290a4c"
+   },
+   "0.0.9": {
+    "*": "9023d1f60e290a4c"
+   },
+   "1.0.0": {
     "*": "9023d1f60e290a4c"
    }
   },
   "app/Policies/__init__.py": {
+   "0.0.10": {
+    "*": "f5f0c3647dda91e0"
+   },
    "0.0.2": {
     "*": "f5f0c3647dda91e0"
    },
@@ -481,10 +642,19 @@
     "*": "f5f0c3647dda91e0"
    },
    "0.0.8": {
+    "*": "f5f0c3647dda91e0"
+   },
+   "0.0.9": {
+    "*": "f5f0c3647dda91e0"
+   },
+   "1.0.0": {
     "*": "f5f0c3647dda91e0"
    }
   },
   "app/Providers/AppServiceProvider.py": {
+   "0.0.10": {
+    "*": "eb5d0abb9109e733"
+   },
    "0.0.2": {
     "*": "eb5d0abb9109e733"
    },
@@ -504,10 +674,19 @@
     "*": "eb5d0abb9109e733"
    },
    "0.0.8": {
+    "*": "eb5d0abb9109e733"
+   },
+   "0.0.9": {
+    "*": "eb5d0abb9109e733"
+   },
+   "1.0.0": {
     "*": "eb5d0abb9109e733"
    }
   },
   "app/Providers/__init__.py": {
+   "0.0.10": {
+    "*": "8450667aa8e72351"
+   },
    "0.0.2": {
     "*": "8450667aa8e72351"
    },
@@ -527,10 +706,19 @@
     "*": "8450667aa8e72351"
    },
    "0.0.8": {
+    "*": "8450667aa8e72351"
+   },
+   "0.0.9": {
+    "*": "8450667aa8e72351"
+   },
+   "1.0.0": {
     "*": "8450667aa8e72351"
    }
   },
   "app/__init__.py": {
+   "0.0.10": {
+    "*": "04f70e74e0bb4493"
+   },
    "0.0.2": {
     "*": "04f70e74e0bb4493"
    },
@@ -550,10 +738,19 @@
     "*": "04f70e74e0bb4493"
    },
    "0.0.8": {
+    "*": "04f70e74e0bb4493"
+   },
+   "0.0.9": {
+    "*": "04f70e74e0bb4493"
+   },
+   "1.0.0": {
     "*": "04f70e74e0bb4493"
    }
   },
   "bootstrap/__init__.py": {
+   "0.0.10": {
+    "*": "f7c7e8034a8acb74"
+   },
    "0.0.2": {
     "*": "f7c7e8034a8acb74"
    },
@@ -573,10 +770,19 @@
     "*": "f7c7e8034a8acb74"
    },
    "0.0.8": {
+    "*": "f7c7e8034a8acb74"
+   },
+   "0.0.9": {
+    "*": "f7c7e8034a8acb74"
+   },
+   "1.0.0": {
     "*": "f7c7e8034a8acb74"
    }
   },
   "bootstrap/app.py": {
+   "0.0.10": {
+    "*": "70f8e71cb7a5e15e"
+   },
    "0.0.2": {
     "*": "70f8e71cb7a5e15e"
    },
@@ -596,10 +802,19 @@
     "*": "70f8e71cb7a5e15e"
    },
    "0.0.8": {
+    "*": "70f8e71cb7a5e15e"
+   },
+   "0.0.9": {
+    "*": "70f8e71cb7a5e15e"
+   },
+   "1.0.0": {
     "*": "70f8e71cb7a5e15e"
    }
   },
   "bootstrap/cache/.gitignore": {
+   "0.0.10": {
+    "*": "240a3e0d37d2e86b"
+   },
    "0.0.2": {
     "*": "240a3e0d37d2e86b"
    },
@@ -619,10 +834,19 @@
     "*": "240a3e0d37d2e86b"
    },
    "0.0.8": {
+    "*": "240a3e0d37d2e86b"
+   },
+   "0.0.9": {
+    "*": "240a3e0d37d2e86b"
+   },
+   "1.0.0": {
     "*": "240a3e0d37d2e86b"
    }
   },
   "bootstrap/providers.py": {
+   "0.0.10": {
+    "*": "59b30f9f34177955"
+   },
    "0.0.2": {
     "*": "59b30f9f34177955"
    },
@@ -642,10 +866,19 @@
     "*": "59b30f9f34177955"
    },
    "0.0.8": {
+    "*": "59b30f9f34177955"
+   },
+   "0.0.9": {
+    "*": "59b30f9f34177955"
+   },
+   "1.0.0": {
     "*": "59b30f9f34177955"
    }
   },
   "config/__init__.py": {
+   "0.0.10": {
+    "*": "1e82456f4b0a1f89"
+   },
    "0.0.2": {
     "*": "1e82456f4b0a1f89"
    },
@@ -666,9 +899,18 @@
    },
    "0.0.8": {
     "*": "1e82456f4b0a1f89"
+   },
+   "0.0.9": {
+    "*": "1e82456f4b0a1f89"
+   },
+   "1.0.0": {
+    "*": "1e82456f4b0a1f89"
    }
   },
   "config/app.py": {
+   "0.0.10": {
+    "*": "7f59dcdaa72a7d58"
+   },
    "0.0.2": {
     "*": "a79bdfb1e3aff301"
    },
@@ -689,9 +931,18 @@
    },
    "0.0.8": {
     "*": "7f59dcdaa72a7d58"
+   },
+   "0.0.9": {
+    "*": "7f59dcdaa72a7d58"
+   },
+   "1.0.0": {
+    "*": "7f59dcdaa72a7d58"
    }
   },
   "config/auth.py": {
+   "0.0.10": {
+    "*": "2de02469cb90a823"
+   },
    "0.0.2": {
     "*": "2de02469cb90a823"
    },
@@ -711,10 +962,19 @@
     "*": "2de02469cb90a823"
    },
    "0.0.8": {
+    "*": "2de02469cb90a823"
+   },
+   "0.0.9": {
+    "*": "2de02469cb90a823"
+   },
+   "1.0.0": {
     "*": "2de02469cb90a823"
    }
   },
   "config/cache.py": {
+   "0.0.10": {
+    "*": "4fa6a73c5732b5c6"
+   },
    "0.0.2": {
     "*": "4fa6a73c5732b5c6"
    },
@@ -734,10 +994,19 @@
     "*": "4fa6a73c5732b5c6"
    },
    "0.0.8": {
+    "*": "4fa6a73c5732b5c6"
+   },
+   "0.0.9": {
+    "*": "4fa6a73c5732b5c6"
+   },
+   "1.0.0": {
     "*": "4fa6a73c5732b5c6"
    }
   },
   "config/database.py": {
+   "0.0.10": {
+    "*": "74d3eaebd7d20ff7"
+   },
    "0.0.2": {
     "*": "14844c4210371e6b"
    },
@@ -757,10 +1026,19 @@
     "*": "74d3eaebd7d20ff7"
    },
    "0.0.8": {
+    "*": "74d3eaebd7d20ff7"
+   },
+   "0.0.9": {
+    "*": "74d3eaebd7d20ff7"
+   },
+   "1.0.0": {
     "*": "74d3eaebd7d20ff7"
    }
   },
   "config/filesystems.py": {
+   "0.0.10": {
+    "*": "b5eed816228f58c5"
+   },
    "0.0.2": {
     "*": "b5eed816228f58c5"
    },
@@ -780,10 +1058,19 @@
     "*": "b5eed816228f58c5"
    },
    "0.0.8": {
+    "*": "b5eed816228f58c5"
+   },
+   "0.0.9": {
+    "*": "b5eed816228f58c5"
+   },
+   "1.0.0": {
     "*": "b5eed816228f58c5"
    }
   },
   "config/hashing.py": {
+   "0.0.10": {
+    "*": "91031a28e1529ade"
+   },
    "0.0.2": {
     "*": "91031a28e1529ade"
    },
@@ -803,10 +1090,19 @@
     "*": "91031a28e1529ade"
    },
    "0.0.8": {
+    "*": "91031a28e1529ade"
+   },
+   "0.0.9": {
+    "*": "91031a28e1529ade"
+   },
+   "1.0.0": {
     "*": "91031a28e1529ade"
    }
   },
   "config/logging.py": {
+   "0.0.10": {
+    "*": "3a8346415443e6d6"
+   },
    "0.0.2": {
     "*": "3a8346415443e6d6"
    },
@@ -826,10 +1122,19 @@
     "*": "3a8346415443e6d6"
    },
    "0.0.8": {
+    "*": "3a8346415443e6d6"
+   },
+   "0.0.9": {
+    "*": "3a8346415443e6d6"
+   },
+   "1.0.0": {
     "*": "3a8346415443e6d6"
    }
   },
   "config/mail.py": {
+   "0.0.10": {
+    "*": "d951b24cacbb467f"
+   },
    "0.0.2": {
     "*": "d951b24cacbb467f"
    },
@@ -849,10 +1154,19 @@
     "*": "d951b24cacbb467f"
    },
    "0.0.8": {
+    "*": "d951b24cacbb467f"
+   },
+   "0.0.9": {
+    "*": "d951b24cacbb467f"
+   },
+   "1.0.0": {
     "*": "d951b24cacbb467f"
    }
   },
   "config/queue.py": {
+   "0.0.10": {
+    "*": "72b8a78b26df8d6f"
+   },
    "0.0.2": {
     "*": "72b8a78b26df8d6f"
    },
@@ -872,10 +1186,19 @@
     "*": "72b8a78b26df8d6f"
    },
    "0.0.8": {
+    "*": "72b8a78b26df8d6f"
+   },
+   "0.0.9": {
+    "*": "72b8a78b26df8d6f"
+   },
+   "1.0.0": {
     "*": "72b8a78b26df8d6f"
    }
   },
   "config/services.py": {
+   "0.0.10": {
+    "*": "1fd821e2ed22f9d3"
+   },
    "0.0.2": {
     "*": "1fd821e2ed22f9d3"
    },
@@ -896,9 +1219,18 @@
    },
    "0.0.8": {
     "*": "1fd821e2ed22f9d3"
+   },
+   "0.0.9": {
+    "*": "1fd821e2ed22f9d3"
+   },
+   "1.0.0": {
+    "*": "1fd821e2ed22f9d3"
    }
   },
   "config/session.py": {
+   "0.0.10": {
+    "*": "7310d33eb02b428f"
+   },
    "0.0.2": {
     "*": "b23aac3aba8eeb33"
    },
@@ -919,9 +1251,18 @@
    },
    "0.0.8": {
     "*": "7310d33eb02b428f"
+   },
+   "0.0.9": {
+    "*": "7310d33eb02b428f"
+   },
+   "1.0.0": {
+    "*": "7310d33eb02b428f"
    }
   },
   "database/.gitignore": {
+   "0.0.10": {
+    "*": "8c8c8ab35e3cbac4"
+   },
    "0.0.2": {
     "*": "8c8c8ab35e3cbac4"
    },
@@ -941,10 +1282,19 @@
     "*": "8c8c8ab35e3cbac4"
    },
    "0.0.8": {
+    "*": "8c8c8ab35e3cbac4"
+   },
+   "0.0.9": {
+    "*": "8c8c8ab35e3cbac4"
+   },
+   "1.0.0": {
     "*": "8c8c8ab35e3cbac4"
    }
   },
   "database/__init__.py": {
+   "0.0.10": {
+    "*": "82bbcafd7c8e4e8d"
+   },
    "0.0.2": {
     "*": "82bbcafd7c8e4e8d"
    },
@@ -964,10 +1314,19 @@
     "*": "82bbcafd7c8e4e8d"
    },
    "0.0.8": {
+    "*": "82bbcafd7c8e4e8d"
+   },
+   "0.0.9": {
+    "*": "82bbcafd7c8e4e8d"
+   },
+   "1.0.0": {
     "*": "82bbcafd7c8e4e8d"
    }
   },
   "database/factories/UserFactory.py": {
+   "0.0.10": {
+    "*": "40a744e8bdb3be25"
+   },
    "0.0.2": {
     "*": "40a744e8bdb3be25"
    },
@@ -987,10 +1346,19 @@
     "*": "40a744e8bdb3be25"
    },
    "0.0.8": {
+    "*": "40a744e8bdb3be25"
+   },
+   "0.0.9": {
+    "*": "40a744e8bdb3be25"
+   },
+   "1.0.0": {
     "*": "40a744e8bdb3be25"
    }
   },
   "database/factories/__init__.py": {
+   "0.0.10": {
+    "*": "020247fbd7f1fe4d"
+   },
    "0.0.2": {
     "*": "020247fbd7f1fe4d"
    },
@@ -1010,10 +1378,19 @@
     "*": "020247fbd7f1fe4d"
    },
    "0.0.8": {
+    "*": "020247fbd7f1fe4d"
+   },
+   "0.0.9": {
+    "*": "020247fbd7f1fe4d"
+   },
+   "1.0.0": {
     "*": "020247fbd7f1fe4d"
    }
   },
   "database/migrations/.gitkeep": {
+   "0.0.10": {
+    "*": "e3b0c44298fc1c14"
+   },
    "0.0.2": {
     "*": "e3b0c44298fc1c14"
    },
@@ -1033,10 +1410,19 @@
     "*": "e3b0c44298fc1c14"
    },
    "0.0.8": {
+    "*": "e3b0c44298fc1c14"
+   },
+   "0.0.9": {
+    "*": "e3b0c44298fc1c14"
+   },
+   "1.0.0": {
     "*": "e3b0c44298fc1c14"
    }
   },
   "database/migrations/0001_01_01_000000_create_users_table.py": {
+   "0.0.10": {
+    "*": "702d0ffcd41ea3da"
+   },
    "0.0.2": {
     "*": "702d0ffcd41ea3da"
    },
@@ -1056,10 +1442,19 @@
     "*": "702d0ffcd41ea3da"
    },
    "0.0.8": {
+    "*": "702d0ffcd41ea3da"
+   },
+   "0.0.9": {
+    "*": "702d0ffcd41ea3da"
+   },
+   "1.0.0": {
     "*": "702d0ffcd41ea3da"
    }
   },
   "database/seeders/DatabaseSeeder.py": {
+   "0.0.10": {
+    "*": "620cf5e81cf87797"
+   },
    "0.0.2": {
     "*": "620cf5e81cf87797"
    },
@@ -1079,10 +1474,19 @@
     "*": "620cf5e81cf87797"
    },
    "0.0.8": {
+    "*": "620cf5e81cf87797"
+   },
+   "0.0.9": {
+    "*": "620cf5e81cf87797"
+   },
+   "1.0.0": {
     "*": "620cf5e81cf87797"
    }
   },
   "database/seeders/__init__.py": {
+   "0.0.10": {
+    "*": "db719fc45bd0a9aa"
+   },
    "0.0.2": {
     "*": "db719fc45bd0a9aa"
    },
@@ -1102,10 +1506,19 @@
     "*": "db719fc45bd0a9aa"
    },
    "0.0.8": {
+    "*": "db719fc45bd0a9aa"
+   },
+   "0.0.9": {
+    "*": "db719fc45bd0a9aa"
+   },
+   "1.0.0": {
     "*": "db719fc45bd0a9aa"
    }
   },
   "lang/en/messages.py": {
+   "0.0.10": {
+    "*": "39b48f40b96e9c50"
+   },
    "0.0.2": {
     "*": "39b48f40b96e9c50"
    },
@@ -1125,10 +1538,19 @@
     "*": "39b48f40b96e9c50"
    },
    "0.0.8": {
+    "*": "39b48f40b96e9c50"
+   },
+   "0.0.9": {
+    "*": "39b48f40b96e9c50"
+   },
+   "1.0.0": {
     "*": "39b48f40b96e9c50"
    }
   },
   "package.json": {
+   "0.0.10": {
+    "*": "dbc9cefa58d42e5e"
+   },
    "0.0.6": {
     "*": "dbc9cefa58d42e5e"
    },
@@ -1136,10 +1558,19 @@
     "*": "dbc9cefa58d42e5e"
    },
    "0.0.8": {
+    "*": "dbc9cefa58d42e5e"
+   },
+   "0.0.9": {
+    "*": "dbc9cefa58d42e5e"
+   },
+   "1.0.0": {
     "*": "dbc9cefa58d42e5e"
    }
   },
   "passenger_wsgi.py": {
+   "0.0.10": {
+    "*": "b8f04dd1fa931913"
+   },
    "0.0.2": {
     "*": "b8f04dd1fa931913"
    },
@@ -1159,10 +1590,19 @@
     "*": "b8f04dd1fa931913"
    },
    "0.0.8": {
+    "*": "b8f04dd1fa931913"
+   },
+   "0.0.9": {
+    "*": "b8f04dd1fa931913"
+   },
+   "1.0.0": {
     "*": "b8f04dd1fa931913"
    }
   },
   "public/__init__.py": {
+   "0.0.10": {
+    "*": "27892f044dcd8ca1"
+   },
    "0.0.2": {
     "*": "27892f044dcd8ca1"
    },
@@ -1182,10 +1622,19 @@
     "*": "27892f044dcd8ca1"
    },
    "0.0.8": {
+    "*": "27892f044dcd8ca1"
+   },
+   "0.0.9": {
+    "*": "27892f044dcd8ca1"
+   },
+   "1.0.0": {
     "*": "27892f044dcd8ca1"
    }
   },
   "public/favicon.ico": {
+   "0.0.10": {
+    "*": "e3b0c44298fc1c14"
+   },
    "0.0.2": {
     "*": "e3b0c44298fc1c14"
    },
@@ -1205,10 +1654,19 @@
     "*": "e3b0c44298fc1c14"
    },
    "0.0.8": {
+    "*": "e3b0c44298fc1c14"
+   },
+   "0.0.9": {
+    "*": "e3b0c44298fc1c14"
+   },
+   "1.0.0": {
     "*": "e3b0c44298fc1c14"
    }
   },
   "public/index.py": {
+   "0.0.10": {
+    "*": "72f4e484c7d03bd8"
+   },
    "0.0.2": {
     "*": "72f4e484c7d03bd8"
    },
@@ -1228,10 +1686,19 @@
     "*": "72f4e484c7d03bd8"
    },
    "0.0.8": {
+    "*": "72f4e484c7d03bd8"
+   },
+   "0.0.9": {
+    "*": "72f4e484c7d03bd8"
+   },
+   "1.0.0": {
     "*": "72f4e484c7d03bd8"
    }
   },
   "public/robots.txt": {
+   "0.0.10": {
+    "*": "e5c4b84484ee4216"
+   },
    "0.0.2": {
     "*": "e5c4b84484ee4216"
    },
@@ -1252,9 +1719,22 @@
    },
    "0.0.8": {
     "*": "e5c4b84484ee4216"
+   },
+   "0.0.9": {
+    "*": "e5c4b84484ee4216"
+   },
+   "1.0.0": {
+    "*": "e5c4b84484ee4216"
    }
   },
   "pyproject.toml": {
+   "0.0.10": {
+    "mariadb": "13c87e520838799f",
+    "mysql": "7fed37218e808335",
+    "pgsql": "44f8dcb9d73d1a40",
+    "sqlite": "1b5e82dbaae77a9d",
+    "sqlsrv": "1a981ec659a8f449"
+   },
    "0.0.2": {
     "mariadb": "d815c56ab91d599a",
     "mysql": "164ee05175106324",
@@ -1298,9 +1778,26 @@
     "pgsql": "44f8dcb9d73d1a40",
     "sqlite": "1b5e82dbaae77a9d",
     "sqlsrv": "1a981ec659a8f449"
+   },
+   "0.0.9": {
+    "mariadb": "13c87e520838799f",
+    "mysql": "7fed37218e808335",
+    "pgsql": "44f8dcb9d73d1a40",
+    "sqlite": "1b5e82dbaae77a9d",
+    "sqlsrv": "1a981ec659a8f449"
+   },
+   "1.0.0": {
+    "mariadb": "0be78bec848ec380",
+    "mysql": "8f8bdb5cb95f1765",
+    "pgsql": "44f6c7847b886f67",
+    "sqlite": "ef30c5bfa4c05c9b",
+    "sqlsrv": "31d5d6af32b02197"
    }
   },
   "resources/css/app.css": {
+   "0.0.10": {
+    "*": "9c3622de788cfd8c"
+   },
    "0.0.2": {
     "*": "e3b0c44298fc1c14"
    },
@@ -1320,10 +1817,19 @@
     "*": "9c3622de788cfd8c"
    },
    "0.0.8": {
+    "*": "9c3622de788cfd8c"
+   },
+   "0.0.9": {
+    "*": "9c3622de788cfd8c"
+   },
+   "1.0.0": {
     "*": "9c3622de788cfd8c"
    }
   },
   "resources/js/app.js": {
+   "0.0.10": {
+    "*": "b34aaeb637bff659"
+   },
    "0.0.2": {
     "*": "e3b0c44298fc1c14"
    },
@@ -1343,10 +1849,19 @@
     "*": "b34aaeb637bff659"
    },
    "0.0.8": {
+    "*": "b34aaeb637bff659"
+   },
+   "0.0.9": {
+    "*": "b34aaeb637bff659"
+   },
+   "1.0.0": {
     "*": "b34aaeb637bff659"
    }
   },
   "resources/views/welcome.fang.html": {
+   "0.0.10": {
+    "*": "86b72e0adc5c8f26"
+   },
    "0.0.2": {
     "*": "86b72e0adc5c8f26"
    },
@@ -1366,10 +1881,19 @@
     "*": "86b72e0adc5c8f26"
    },
    "0.0.8": {
+    "*": "86b72e0adc5c8f26"
+   },
+   "0.0.9": {
+    "*": "86b72e0adc5c8f26"
+   },
+   "1.0.0": {
     "*": "86b72e0adc5c8f26"
    }
   },
   "routes/__init__.py": {
+   "0.0.10": {
+    "*": "e6211dd0a714caf4"
+   },
    "0.0.2": {
     "*": "e6211dd0a714caf4"
    },
@@ -1389,10 +1913,19 @@
     "*": "e6211dd0a714caf4"
    },
    "0.0.8": {
+    "*": "e6211dd0a714caf4"
+   },
+   "0.0.9": {
+    "*": "e6211dd0a714caf4"
+   },
+   "1.0.0": {
     "*": "e6211dd0a714caf4"
    }
   },
   "routes/api.py": {
+   "0.0.10": {
+    "*": "5b0770a88d89b7a0"
+   },
    "0.0.2": {
     "*": "5b0770a88d89b7a0"
    },
@@ -1412,10 +1945,19 @@
     "*": "5b0770a88d89b7a0"
    },
    "0.0.8": {
+    "*": "5b0770a88d89b7a0"
+   },
+   "0.0.9": {
+    "*": "5b0770a88d89b7a0"
+   },
+   "1.0.0": {
     "*": "5b0770a88d89b7a0"
    }
   },
   "routes/console.py": {
+   "0.0.10": {
+    "*": "222c97cb8ec53e05"
+   },
    "0.0.2": {
     "*": "222c97cb8ec53e05"
    },
@@ -1435,10 +1977,19 @@
     "*": "222c97cb8ec53e05"
    },
    "0.0.8": {
+    "*": "222c97cb8ec53e05"
+   },
+   "0.0.9": {
+    "*": "222c97cb8ec53e05"
+   },
+   "1.0.0": {
     "*": "222c97cb8ec53e05"
    }
   },
   "routes/web.py": {
+   "0.0.10": {
+    "*": "d2008c1d8a6b8b7f"
+   },
    "0.0.2": {
     "*": "d2008c1d8a6b8b7f"
    },
@@ -1458,10 +2009,19 @@
     "*": "d2008c1d8a6b8b7f"
    },
    "0.0.8": {
+    "*": "d2008c1d8a6b8b7f"
+   },
+   "0.0.9": {
+    "*": "d2008c1d8a6b8b7f"
+   },
+   "1.0.0": {
     "*": "d2008c1d8a6b8b7f"
    }
   },
   "storage/app/.gitignore": {
+   "0.0.10": {
+    "*": "854903e02936ef3c"
+   },
    "0.0.2": {
     "*": "854903e02936ef3c"
    },
@@ -1481,10 +2041,19 @@
     "*": "854903e02936ef3c"
    },
    "0.0.8": {
+    "*": "854903e02936ef3c"
+   },
+   "0.0.9": {
+    "*": "854903e02936ef3c"
+   },
+   "1.0.0": {
     "*": "854903e02936ef3c"
    }
   },
   "storage/app/public/.gitignore": {
+   "0.0.10": {
+    "*": "240a3e0d37d2e86b"
+   },
    "0.0.2": {
     "*": "240a3e0d37d2e86b"
    },
@@ -1504,10 +2073,19 @@
     "*": "240a3e0d37d2e86b"
    },
    "0.0.8": {
+    "*": "240a3e0d37d2e86b"
+   },
+   "0.0.9": {
+    "*": "240a3e0d37d2e86b"
+   },
+   "1.0.0": {
     "*": "240a3e0d37d2e86b"
    }
   },
   "storage/framework/cache/.gitignore": {
+   "0.0.10": {
+    "*": "240a3e0d37d2e86b"
+   },
    "0.0.2": {
     "*": "240a3e0d37d2e86b"
    },
@@ -1527,10 +2105,19 @@
     "*": "240a3e0d37d2e86b"
    },
    "0.0.8": {
+    "*": "240a3e0d37d2e86b"
+   },
+   "0.0.9": {
+    "*": "240a3e0d37d2e86b"
+   },
+   "1.0.0": {
     "*": "240a3e0d37d2e86b"
    }
   },
   "storage/framework/sessions/.gitignore": {
+   "0.0.10": {
+    "*": "240a3e0d37d2e86b"
+   },
    "0.0.2": {
     "*": "240a3e0d37d2e86b"
    },
@@ -1550,10 +2137,19 @@
     "*": "240a3e0d37d2e86b"
    },
    "0.0.8": {
+    "*": "240a3e0d37d2e86b"
+   },
+   "0.0.9": {
+    "*": "240a3e0d37d2e86b"
+   },
+   "1.0.0": {
     "*": "240a3e0d37d2e86b"
    }
   },
   "storage/framework/views/.gitignore": {
+   "0.0.10": {
+    "*": "240a3e0d37d2e86b"
+   },
    "0.0.2": {
     "*": "240a3e0d37d2e86b"
    },
@@ -1573,10 +2169,19 @@
     "*": "240a3e0d37d2e86b"
    },
    "0.0.8": {
+    "*": "240a3e0d37d2e86b"
+   },
+   "0.0.9": {
+    "*": "240a3e0d37d2e86b"
+   },
+   "1.0.0": {
     "*": "240a3e0d37d2e86b"
    }
   },
   "storage/logs/.gitignore": {
+   "0.0.10": {
+    "*": "240a3e0d37d2e86b"
+   },
    "0.0.2": {
     "*": "240a3e0d37d2e86b"
    },
@@ -1596,10 +2201,19 @@
     "*": "240a3e0d37d2e86b"
    },
    "0.0.8": {
+    "*": "240a3e0d37d2e86b"
+   },
+   "0.0.9": {
+    "*": "240a3e0d37d2e86b"
+   },
+   "1.0.0": {
     "*": "240a3e0d37d2e86b"
    }
   },
   "tests/Feature/ExampleTest.py": {
+   "0.0.10": {
+    "*": "980b18ff8227e6ac"
+   },
    "0.0.2": {
     "*": "980b18ff8227e6ac"
    },
@@ -1619,10 +2233,19 @@
     "*": "980b18ff8227e6ac"
    },
    "0.0.8": {
+    "*": "980b18ff8227e6ac"
+   },
+   "0.0.9": {
+    "*": "980b18ff8227e6ac"
+   },
+   "1.0.0": {
     "*": "980b18ff8227e6ac"
    }
   },
   "tests/Feature/__init__.py": {
+   "0.0.10": {
+    "*": "79bcc1078752156c"
+   },
    "0.0.2": {
     "*": "79bcc1078752156c"
    },
@@ -1642,10 +2265,19 @@
     "*": "79bcc1078752156c"
    },
    "0.0.8": {
+    "*": "79bcc1078752156c"
+   },
+   "0.0.9": {
+    "*": "79bcc1078752156c"
+   },
+   "1.0.0": {
     "*": "79bcc1078752156c"
    }
   },
   "tests/Unit/ExampleTest.py": {
+   "0.0.10": {
+    "*": "1310713d8230ae2d"
+   },
    "0.0.2": {
     "*": "1310713d8230ae2d"
    },
@@ -1665,10 +2297,19 @@
     "*": "1310713d8230ae2d"
    },
    "0.0.8": {
+    "*": "1310713d8230ae2d"
+   },
+   "0.0.9": {
+    "*": "1310713d8230ae2d"
+   },
+   "1.0.0": {
     "*": "1310713d8230ae2d"
    }
   },
   "tests/Unit/__init__.py": {
+   "0.0.10": {
+    "*": "fcc69a54399972b0"
+   },
    "0.0.2": {
     "*": "fcc69a54399972b0"
    },
@@ -1688,10 +2329,19 @@
     "*": "fcc69a54399972b0"
    },
    "0.0.8": {
+    "*": "fcc69a54399972b0"
+   },
+   "0.0.9": {
+    "*": "fcc69a54399972b0"
+   },
+   "1.0.0": {
     "*": "fcc69a54399972b0"
    }
   },
   "tests/__init__.py": {
+   "0.0.10": {
+    "*": "d1f9f9a2f3241b41"
+   },
    "0.0.2": {
     "*": "d1f9f9a2f3241b41"
    },
@@ -1712,9 +2362,18 @@
    },
    "0.0.8": {
     "*": "d1f9f9a2f3241b41"
+   },
+   "0.0.9": {
+    "*": "d1f9f9a2f3241b41"
+   },
+   "1.0.0": {
+    "*": "d1f9f9a2f3241b41"
    }
   },
   "vite.config.js": {
+   "0.0.10": {
+    "*": "6351ebe17fbee031"
+   },
    "0.0.6": {
     "*": "6351ebe17fbee031"
    },
@@ -1722,6 +2381,12 @@
     "*": "6351ebe17fbee031"
    },
    "0.0.8": {
+    "*": "6351ebe17fbee031"
+   },
+   "0.0.9": {
+    "*": "6351ebe17fbee031"
+   },
+   "1.0.0": {
     "*": "6351ebe17fbee031"
    }
   }
@@ -1733,6 +2398,9 @@
   "0.0.5",
   "0.0.6",
   "0.0.7",
-  "0.0.8"
+  "0.0.8",
+  "0.0.9",
+  "0.0.10",
+  "1.0.0"
  ]
 }

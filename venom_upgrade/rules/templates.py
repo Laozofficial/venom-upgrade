@@ -15,7 +15,7 @@ class FangHtmlTemplates(Rule):
     breaking = True
     explanation = ("venom-fang 0.0.3 stopped finding templates named `.fang.php`. Each one is renamed to `.fang.html`; "
                    "nothing inside the template changes, and `view('posts.index')` finds it as before.")
-    docs = "https://venom.twelveai.app/docs/0.x/fang"
+    docs = "https://venom.twelveai.app/docs/1.x/fang"
 
     def applies(this, upgrade: Upgrade) -> bool:
         # A template left behind with the old name is never found, whatever version the app asks for

@@ -91,7 +91,7 @@ class OneNamePerCall(Rule):
     explanation = ("Venom 0.0.23 and venom-orm 0.0.12 give every call one name, as AdonisJS does: in async code you "
                    "await the call you already know (`await User.find(1)`), everywhere else it runs sync. The names "
                    "ending in Async are gone, so `await User.findAsync(1)` becomes `await User.find(1)`.")
-    docs = "https://venom.twelveai.app/docs/0.x/async#awaiting-calls"
+    docs = "https://venom.twelveai.app/docs/1.x/async#awaiting-calls"
 
     def applies(this, upgrade: Upgrade) -> bool:
         for package, since in (("venom-framework", "0.0.23"), ("venom-orm", "0.0.12")):

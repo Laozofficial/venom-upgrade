@@ -176,6 +176,6 @@ class Report:
                   "1. Install the new versions: `pip install -e .` (or `pip install -r requirements.txt`).",
                   "2. Run your tests: `venom test`.",
                   "3. Run `venom migrate` if the upgrade added a migration.", "",
-                  "Made by [venom-upgrade](https://venom.twelveai.app/docs/0.x/upgrade). "
+                  "Made by [venom-upgrade](https://venom.twelveai.app/docs/1.x/upgrade). "
                   "Run it yourself at any time with `venom upgrade`."]
         return "\n".join(lines).rstrip() + "\n"
