@@ -480,7 +480,7 @@ class ReviewForOne(Rule):
                     hasJobs = hasJobs or any(isinstance(base, ast.Name) and base.id == "Job" for base in node.bases)
                 elif isinstance(node, ast.Dict):
                     keys = {key.value for key in node.keys if isinstance(key, ast.Constant) and isinstance(key.value, str)}
-                    if any("." in key and key.split(".", 1)[0] in keys for key in keys):
+                    if any(key.split(".", 1)[0] in keys and key.split(".", 1)[1] != "*" for key in keys if "." in key):
                         nestedRules.append((path, node.lineno))
                 elif isinstance(node.func, ast.Attribute) and node.func.attr in this.TIMED:
                     arguments = [*node.args, *(keyword.value for keyword in node.keywords)]

@@ -84,13 +84,14 @@ def test_what_only_a_person_can_judge_is_listed(app):
     write(app, "app/work.py", "from datetime import datetime, timedelta\n\nfrom venom import Cache, Http, Job\n\n\nclass Send(Job):\n"
           "    def handle(this):\n        Cache.put('a', 1, datetime.now() + timedelta(hours=1))\n"
           "        Http.attach('photo', 'storage/photo.jpg')\n        Http.attach('text', 'Hello there. Bye')\n\n\n"
-          "rules = {'user': 'required|array', 'user.name': 'required'}\n")
+          "rules = {'user': 'required|array', 'user.name': 'required'}\n"
+          "plain = {'tags': 'array', 'tags.*': 'string'}\n")
 
     found = notes(upgraded(app))
 
     assert sum("datetime.now()" in note for note in found) == 1
     assert sum("Http.attach" in note for note in found) == 1
-    assert any("nested keys" in note for note in found) and any("APP_ACCEPT_UNSIGNED" in note for note in found)
+    assert sum("nested keys" in note for note in found) == 1 and any("APP_ACCEPT_UNSIGNED" in note for note in found)
 
 
 def test_an_application_already_on_1_0_is_left_alone(tmp_path):
