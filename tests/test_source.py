@@ -107,13 +107,13 @@ def test_versions_compare_and_know_their_release_line():
 
 
 def test_the_newest_releases_come_from_pypi_and_fall_back_to_the_known_ones():
-    assert str(latestReleases(fetch=fakePyPI)["venom-framework"]) == "0.0.26"
+    assert str(latestReleases(fetch=fakePyPI)["venom-framework"]) == "1.0.0"
 
     def newer(url):
-        return '{"info": {"version": "0.0.42"}}'
+        return '{"info": {"version": "1.4.2"}}'
 
     def down(url):
         raise OSError("no network")
 
-    assert str(latestReleases(fetch=newer)["venom-orm"]) == "0.0.42"
+    assert str(latestReleases(fetch=newer)["venom-orm"]) == "1.4.2"
     assert latestReleases(fetch=down) == latestReleases(online=False)

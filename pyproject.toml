@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "venom-upgrade"
-version = "0.0.4"
+version = "1.0.0"
 description = "Upgrade a Venom application to a newer release: packages, code, templates and framework files, as one reviewable change."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -12,13 +12,15 @@ requires-python = ">=3.11"
 authors = [{ name = "Venom Contributors" }]
 keywords = ["venom", "upgrade", "migration", "codemod", "laravel", "shift"]
 classifiers = [
-  "Development Status :: 2 - Pre-Alpha",
+  "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Software Development :: Code Generators",
   "Topic :: Software Development :: Libraries",
 ]
@@ -32,7 +34,7 @@ dev = ["pytest>=8", "ruff>=0.6", "cryptography>=42"]
 
 [project.urls]
 Homepage = "https://github.com/Laozofficial/venom-upgrade"
-Documentation = "https://venom.twelveai.app/docs/0.x/upgrade"
+Documentation = "https://venom.twelveai.app/docs/1.x/upgrade"
 Framework = "https://github.com/Laozofficial/venom"
 
 [project.scripts]

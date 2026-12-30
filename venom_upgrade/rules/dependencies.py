@@ -43,7 +43,7 @@ class UpdateDependencies(Rule):
     kind = "dependencies"
     explanation = ("Each Venom package the project asks for now starts at the release this upgrade was made for, "
                    "and stays inside its release line. A package written under an older name gets the name it is published under today.")
-    docs = "https://venom.twelveai.app/docs/0.x/upgrade#upgrading-the-packages"
+    docs = "https://venom.twelveai.app/docs/1.x/upgrade#upgrading-the-packages"
 
     def apply(this, upgrade: Upgrade) -> None:
         for name in upgrade.project.dependencyFiles():

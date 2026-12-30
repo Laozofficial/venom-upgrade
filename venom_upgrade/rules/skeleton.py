@@ -149,7 +149,7 @@ class KeepSkeletonCurrent(Rule):
     explanation = ("These files were written by `venom new` and belong to the framework's side of the application. A file you never "
                    "edited is replaced with today's version. A file you did edit keeps your changes, and Venom's changes since your "
                    "application was created are merged into it.")
-    docs = "https://venom.twelveai.app/docs/0.x/upgrade"
+    docs = "https://venom.twelveai.app/docs/1.x/upgrade"
 
     def apply(this, upgrade: Upgrade) -> None:
         project = upgrade.project
